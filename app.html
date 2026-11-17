@@ -60,7 +60,7 @@
   .control > * + h3 { margin-top: 16px; }
   .control > h3 + * { margin-top: 6px; }
   .control .cnote { font-size: 12px; color: var(--ink-3); }
-  .control h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+  .control h3 { font-size: 12px; color: var(--ink-3); }
   .weight { display: grid; grid-template-columns: 92px minmax(0, 1fr) 24px; gap: 8px; align-items: center;
             font-size: 12px; color: var(--ink-2); }
   .weight input { width: 100%; accent-color: var(--accent); }
@@ -122,7 +122,7 @@
              font-size: 12px; color: var(--ink-2); line-height: 1.45; }
   .infoPop > * { margin: 0; }
   .infoPop > * + * { margin-top: 8px; }
-  .infoPop h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin-top: 12px; }
+  .infoPop h4 { font-size: 12px; color: var(--ink-3); margin-top: 12px; }
   .infoPop ul { padding-left: 16px; }
   .infoPop li + li { margin-top: 4px; }
   .infoPop a { color: var(--accent); }
@@ -134,14 +134,15 @@
     #printView { display: block; color: #1a2230; font-size: 10.5px; line-height: 1.4;
                  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #printView h1 { font-size: 18px; margin: 0 0 4px; }
-    #printView h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin: 12px 0 4px; color: #5f6b7a; }
+    #printView h2 { font-size: 12px; margin: 12px 0 4px; color: #5f6b7a; }
     #printView p, #printView ul { margin: 0 0 4px; }
     #printView ul { padding-left: 16px; }
     #printView table { width: 100%; border-collapse: collapse; border: 0; overflow: visible; background: #fff; }
     #printView thead th { position: static; background: #17325e; color: #fff; font-size: 9px; padding: 4px 3px; }
     #printView td { padding: 3px; border-top: 1px solid #e3e8ef; font-size: 10px; }
     #printView td.school { white-space: nowrap; font-weight: 600; }
-    #printView .num { text-align: center; }
+    #printView .num { text-align: right; }
+    #printView .code { text-align: center; }
     #printView .chip { min-width: 22px; padding: 1px 4px; font-size: 9.5px; }
     #printView tr { break-inside: avoid; }
   }
@@ -157,7 +158,7 @@
      show through it. */
   thead th { position: sticky; top: 6px; z-index: 3; background: #17325e; color: #fff; font-size: 12px;
              box-shadow: 0 -6px 0 0 var(--surface);
-             text-transform: uppercase; letter-spacing: .04em; padding: 9px 8px; text-align: left;
+             padding: 9px 8px; text-align: left;
              cursor: pointer; user-select: none; white-space: nowrap; }
   /* The ranking table scrolls sideways inside .tableScroll at every width, so
      the page never scrolls sideways. That wrapper clips a top-sticky header,
@@ -182,7 +183,11 @@
   /* only sortable headers (data-key) get a hover fill; detail-card headers have grey text */
   thead th[data-key]:hover { background: #1d3f78; }
   thead th .dir { opacity: .9; font-size: 12px; margin-left: 3px; }
-  thead th.num, td.num { text-align: center; }
+  /* A numeric header puts its sort arrow before the label, so the label stays
+     over the right-aligned numbers. */
+  thead th.num .dir { margin: 0 3px 0 0; }
+  thead th.num, td.num { text-align: right; }
+  thead th.code, td.code { text-align: center; }
   tbody td { padding: 7px 8px; border-top: 1px solid var(--line); font-size: 14px;
              vertical-align: middle; }
   tbody tr:nth-child(even) { background: #fafbfd; }
@@ -236,22 +241,24 @@
   /* Stacked per-season tables share fixed column widths so their columns line up */
   .dcard table.fixed { table-layout: fixed; }
   .dcard table.fixed td { overflow-wrap: anywhere; }
-  .dcard th { text-align: left; font-size: 12px; text-transform: uppercase;
-              letter-spacing: .04em; color: var(--ink-3); padding: 4px 6px;
+  .dcard th { text-align: left; font-size: 12px;
+              color: var(--ink-3); padding: 4px 6px;
               border-bottom: 1px solid var(--line); background: none; position: static; }
   .dcard td { padding: 5px 6px; border-bottom: 1px solid var(--line); }
   .dcard th.sortable { cursor: pointer; }
   .dcard th.sortable:hover, .dcard th.sortable:focus-visible { background: #eef3fb; color: var(--ink); }
   .dcard th .dir { font-size: 11px; margin-left: 3px; }
+  .dcard th.num .dir { margin: 0 3px 0 0; }
   .dcard tr:last-child td { border-bottom: none; }
-  .dcard th.num, .dcard td.num { text-align: center; }
+  .dcard th.num, .dcard td.num { text-align: right; }
+  .dcard th.code, .dcard td.code { text-align: center; }
   .dtwo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
           gap: 16px; margin-top: 16px; }
   .dtwo .dcard { margin-top: 0; }
   .gradeStrip { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
   .gsItem { text-align: center; }
   .gsItem .chip { font-size: 16px; padding: 6px 15px; min-width: 52px; border-radius: 9px; }
-  .gsItem .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+  .gsItem .lbl { font-size: 12px;
                  color: var(--ink-3); margin-top: 7px; }
   .gsItem .sub2 { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
   .bars { position: relative; display: flex; align-items: flex-end; gap: 8px;
@@ -269,7 +276,7 @@
               font-size: 12px; color: var(--ink-3); transform: translateY(50%); }
   .statRow { display: flex; gap: 30px; flex-wrap: wrap; }
   .stat .v { font-size: 20px; font-weight: 600; }
-  .stat .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+  .stat .lbl { font-size: 12px;
                color: var(--ink-3); margin-top: 2px; }
   .note { font-size: 12px; color: var(--ink-3); margin-top: 10px; }
 
@@ -335,6 +342,12 @@
     /* Detail table headers wrap on phones; a nowrap header wider than its
        fixed column ran into the next one (2026-11-09). */
     #detail thead th { white-space: normal; letter-spacing: 0; font-size: 11px; padding: 7px 4px; }
+  }
+  /* Phones: every button and select is at least 44px in each dimension; desktop keeps 32px. */
+  @media (max-width: 600px) {
+    button, select, header .hbtn, .filterBar .btnLink, #savePdf, #resetAll, #signOut, #geoBtn,
+    #compareBtn, #clearPins { min-height: 44px; min-width: 44px; }
+    .control h2 .info { width: 44px; height: 44px; }
   }
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -531,29 +544,29 @@
 <div class="tableScroll">
 <table>
   <thead><tr>
-    <th data-tip="Pin up to three schools, then compare them side by side.">&#9734;</th>
-    <th class="num" data-key="score" data-tip="Rank under your current priorities and filters. Click any column header to sort by it.">#</th>
+    <th class="code" data-tip="Pin up to three schools, then compare them side by side.">&#9734;</th>
+    <th data-key="score" data-tip="Rank under your current priorities and filters. Click any column header to sort by it.">#</th>
     <th data-key="team" data-tip="Program, conference, and campus location.">School</th>
-    <th class="num" data-key="score" data-tip="Your nine priority weights applied to the component scores.
+    <th class="code" data-key="score" data-tip="Your nine priority weights applied to the component scores.
 Each component is measured in standard deviations from the D3 average.
 Re-graded against the schools that match your filters.
 
 Move the sliders to re-rank.">Overall</th>
-    <th class="num" data-key="reg" data-tip="Win percentage in each of the last 10 seasons, plus a bonus for making the NCAA field.
+    <th class="code" data-key="reg" data-tip="Win percentage in each of the last 10 seasons, plus a bonus for making the NCAA field.
 Newer seasons count more.
 The 2026-27 season counts in full, 2025-26 counts 78%, 2024-25 counts 61%, and 2023-24 counts 47%.
 The weight keeps falling each season, to 11% for 2017-18.
 A season with no games, such as 2020-21 for many programs, is skipped.
 
 Graded by distance from the D3 average, so outlier programs stand apart.">Reg. Season</th>
-    <th class="num" data-key="trn" data-tip="NCAA Tournament wins and how deep each run went, over the last 10 seasons.
+    <th class="code" data-key="trn" data-tip="NCAA Tournament wins and how deep each run went, over the last 10 seasons.
 The 2021 tournament was canceled.
 Newer seasons count more.
 The 2026-27 season counts in full, 2025-26 counts 78%, 2024-25 counts 61%, and 2023-24 counts 47%.
 The weight keeps falling each season, to 11% for 2017-18.
 
 Source: NCAA Tournament results, 1982 to present.">Tourn.</th>
-    <th class="num" data-key="coach" data-tip="Stability of the head-coaching position.
+    <th class="code" data-key="coach" data-tip="Stability of the head-coaching position.
 • Current head coach's tenure in seasons.
 • Minus a penalty for every head-coaching change in the last 10 years.
 A vacant position scores as zero tenure.
@@ -563,7 +576,7 @@ A coach's effect shows more in competitive success, roster stability, and develo
 No grade here covers personality or coaching style.
 
 Source: head-coach history back to each program's first season.">Coaching</th>
-    <th class="num" data-key="roster" data-tip="Two measures:
+    <th class="code" data-key="roster" data-tip="Two measures:
 • Retention, two thirds: the share of non-senior minutes that came back. Losing a 500-minute starter counts far more than bench churn.
 • First-year share of team minutes, one third, pooled over the last three seasons.
 Seniors and grad students who leave count as graduations.
@@ -572,27 +585,27 @@ Caveat: class years come from team roster pages.
 We cannot tell whether they mean academic class or athletic eligibility.
 A listed junior who graduated, or who left to focus on academics, counts as an early departure.
 See the method notes.">Roster</th>
-    <th class="num" data-key="acad" data-tip="Graduation rate, 60%.
+    <th class="code" data-key="acad" data-tip="Graduation rate, 60%.
 Selectivity from the acceptance rate, 40%.
 
 Graded by distance from the D3 average. Source: IPEDS 2023.">Acad.</th>
-    <th class="num" data-key="dev" data-tip="Growth of returning players in:
+    <th class="code" data-key="dev" data-tip="Growth of returning players in:
 • Production rate: points + rebounds + assists per 30 minutes, for 100+ minutes in both seasons.
 • Role: minutes played.
 
 Each is compared with the typical D3 player at the same starting level and class. Holding an elite rate counts as development, and routine first-year-to-sophomore gains don't inflate the grade.
 
 Minutes-weighted across every offseason from 2023-24 to 2025-26. Graded by distance from the D3 average.">Develop.</th>
-    <th class="num" data-key="ath" data-tip="Strength of the whole athletic department, every sport.
+    <th class="code" data-key="ath" data-tip="Strength of the whole athletic department, every sport.
 Average Learfield Directors' Cup points per season, 2014-15 to 2025-26 (10 seasons).
 A season with no points counts as zero.
 
 Source: NACDA final Division III standings.">Athl.</th>
-    <th class="num" data-key="cost" data-tip="Average net price, lower is better.
+    <th class="code" data-key="cost" data-tip="Average net price, lower is better.
 Net price is the cost of attendance minus grants and scholarships, for full-time first-year students who got grant aid.
 
 Source: IPEDS, 2022-23.">Price</th>
-    <th class="num" data-key="health" data-tip="School finances, two measures with equal weight:
+    <th class="code" data-key="health" data-tip="School finances, two measures with equal weight:
 • Change in undergraduate enrollment, fall 2013 to fall 2023.
 • Endowment per full-time-equivalent student, fiscal year 2023.
 
@@ -957,7 +970,7 @@ function markSortHeader() {
       const span = document.createElement("span");
       span.className = "dir";
       span.textContent = sort.dir === "asc" ? "▲" : "▼";
-      th.appendChild(span);
+      if (th.classList.contains("num")) th.prepend(span); else th.appendChild(span);
     }
   });
 }
@@ -1146,20 +1159,20 @@ function flags(t) {
 function rowHtml(t, rank, overall) {
   return `
     <tr data-slug="${t._slug}">
-      <td class="num pin ${pinned.has(t._slug) ? "on" : ""}" data-pin="${t._slug}" title="Pin to compare">${pinned.has(t._slug) ? "★" : "☆"}</td>
-      <td class="num">${rank}</td>
+      <td class="code pin ${pinned.has(t._slug) ? "on" : ""}" data-pin="${t._slug}" title="Pin to compare">${pinned.has(t._slug) ? "★" : "☆"}</td>
+      <td>${rank}</td>
       <td><div class="schoolcell">${t.logo ? '<img class="logo" src="' + t.logo + '" alt="">' : '<span class="logo"></span>'}<div><span class="school"${t.mascot ? ' title="' + t.mascot + '"' : ""}>${t.team}</span>${flags(t)}
         <div class="sub">${t.conf}${t.city ? " · " + t.city + ", " + t.state : ""}${t._mi != null ? " · " + fmt(t._mi) + " mi" : ""}</div></div></div></td>
-      <td class="num">${overall}</td>
-      <td class="num" title="${sig(t.comps.reg)} · ${ordinal(t.pcts.reg)} pct">${chip(t.grades.reg)}</td>
-      <td class="num" title="${sig(t.comps.trn)} · ${ordinal(t.pcts.trn)} pct">${chip(t.grades.trn)}</td>
-      <td class="num" title="${sig(t.comps.coach)} · ${ordinal(t.pcts.coach)} pct">${chip(t.grades.coach)}</td>
-      <td class="num" title="${sig(t.comps.roster)} · ${ordinal(t.pcts.roster)} pct">${chip(t.grades.roster)}</td>
-      <td class="num" title="${sig(t.comps.acad)} · ${ordinal(t.pcts.acad)} pct">${chip(t.grades.acad)}</td>
-      <td class="num" title="${sig(t.comps.dev)} · ${ordinal(t.pcts.dev)} pct">${chip(t.grades.dev)}</td>
-      <td class="num" title="${sig(t.comps.ath)} · ${ordinal(t.pcts.ath)} pct">${chip(t.grades.ath)}</td>
-      <td class="num" title="${sig(t.comps.cost)} · ${ordinal(t.pcts.cost)} pct">${chip(t.grades.cost)}</td>
-      <td class="num" title="${sig(t.comps.health)} · ${ordinal(t.pcts.health)} pct">${chip(t.grades.health)}</td>
+      <td class="code">${overall}</td>
+      <td class="code" title="${sig(t.comps.reg)} · ${ordinal(t.pcts.reg)} pct">${chip(t.grades.reg)}</td>
+      <td class="code" title="${sig(t.comps.trn)} · ${ordinal(t.pcts.trn)} pct">${chip(t.grades.trn)}</td>
+      <td class="code" title="${sig(t.comps.coach)} · ${ordinal(t.pcts.coach)} pct">${chip(t.grades.coach)}</td>
+      <td class="code" title="${sig(t.comps.roster)} · ${ordinal(t.pcts.roster)} pct">${chip(t.grades.roster)}</td>
+      <td class="code" title="${sig(t.comps.acad)} · ${ordinal(t.pcts.acad)} pct">${chip(t.grades.acad)}</td>
+      <td class="code" title="${sig(t.comps.dev)} · ${ordinal(t.pcts.dev)} pct">${chip(t.grades.dev)}</td>
+      <td class="code" title="${sig(t.comps.ath)} · ${ordinal(t.pcts.ath)} pct">${chip(t.grades.ath)}</td>
+      <td class="code" title="${sig(t.comps.cost)} · ${ordinal(t.pcts.cost)} pct">${chip(t.grades.cost)}</td>
+      <td class="code" title="${sig(t.comps.health)} · ${ordinal(t.pcts.health)} pct">${chip(t.grades.health)}</td>
       <td class="num">${t.record || ''}</td>
       <td class="num" title="${t.lastNcaa ? "Last appearance: " + t.lastNcaa : "No appearances on record"}">${t.ncaa10}</td>
       <td>${t.coach}${t.coachSince ? '<div class="sub">since ' + t.coachSince + "</div>" : ""}</td>
@@ -1381,11 +1394,11 @@ $("savePdf").addEventListener("click", () => {
     <h2>Filters</h2>${filters.length ? `<ul>${filters.map(f => `<li>${f}</li>`).join("")}</ul>` : "<p>None. Every D3 program is ranked.</p>"}
     <h2>Priorities, 0 to 10</h2><p>${weights}</p>
     <h2>Top ${top.length}</h2>
-    <table><thead><tr><th class="num">#</th><th>School</th><th>Conference</th><th class="num">Overall</th>
-      ${COMP_KEYS.map(k => `<th class="num">${COMP_LABELS[k]}</th>`).join("")}
+    <table><thead><tr><th>#</th><th>School</th><th>Conference</th><th class="code">Overall</th>
+      ${COMP_KEYS.map(k => `<th class="code">${COMP_LABELS[k]}</th>`).join("")}
       <th class="num">${CUR_LABEL}</th><th class="num">Net price, ${income}</th><th class="num">Enrollment</th></tr></thead>
-    <tbody>${top.map((t, i) => `<tr><td class="num">${i + 1}</td><td class="school">${t.team}${plainFlags(t)}</td><td>${t.conf}</td>
-      <td class="num">${chip(t._overall)}</td>${COMP_KEYS.map(k => `<td class="num">${chip(t.grades[k])}</td>`).join("")}
+    <tbody>${top.map((t, i) => `<tr><td>${i + 1}</td><td class="school">${t.team}${plainFlags(t)}</td><td>${t.conf}</td>
+      <td class="code">${chip(t._overall)}</td>${COMP_KEYS.map(k => `<td class="code">${chip(t.grades[k])}</td>`).join("")}
       <td class="num">${t.record || ""}</td><td class="num">${netFor(t) != null ? "$" + fmt(netFor(t)) : ""}</td>
       <td class="num">${fmt(t.enrollment) || ""}</td></tr>`).join("")}</tbody></table>
     <h2>Sources</h2>
@@ -1430,10 +1443,10 @@ function tournamentCard(t) {
   if (!runs.length) return `<div class="dcard"><h3>NCAA Tournament history</h3>
     <p class="note">No NCAA Tournament appearances on record (1982-present).</p></div>`;
   const rows = runs.map(([y, rnd, w, champ]) => `<tr>
-    <td class="num">${y}</td><td>${champ ? "🏆 National Champion" : "Reached " + rnd}</td>
+    <td>${y}</td><td>${champ ? "🏆 National Champion" : "Reached " + rnd}</td>
     <td class="num">${w}</td></tr>`).join("");
   return `<div class="dcard"><h3>NCAA Tournament history: ${runs.length} appearance${runs.length > 1 ? "s" : ""}</h3>
-    <table><thead><tr><th class="num">Year</th><th>Result</th><th class="num">Wins</th></tr></thead>
+    <table><thead><tr><th>Year</th><th>Result</th><th class="num">Wins</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`;
 }
 
@@ -1478,16 +1491,16 @@ function bySeason(rows, idx) {
 function rosterMovesCard(t) {
   const d = t.detail;
   const blocks = Object.entries(d.departures).map(([label, evts]) => {
-    const rows = evts.map(([p, cls, min, dest, lvl]) => `<tr><td>${p}</td><td class="num">${cls}</td>
+    const rows = evts.map(([p, cls, min, dest, lvl]) => `<tr><td>${p}</td><td class="code">${cls}</td>
       <td class="num">${min ?? ""}</td><td>${dest ? dest + (lvl ? " (" + lvl + ")" : "") : ""}</td></tr>`).join("");
     return `<h3 style="margin-top:10px">Left early, ${label}</h3>
-      <table class="fixed">${cols(34, 14, 12, 40)}<thead><tr><th>Player</th><th class="num">Class</th><th class="num">Min</th><th>Destination</th></tr></thead>
+      <table class="fixed">${cols(34, 14, 12, 40)}<thead><tr><th>Player</th><th class="code">Class</th><th class="num">Min</th><th>Destination</th></tr></thead>
       <tbody>${rows}</tbody></table>`;
   }).join("");
   const tin = bySeason(d.transfersIn, 3).map(([ssn, rows]) => `<h3 style="margin-top:14px">Transfers in, ${ssn}</h3>
-    <table class="fixed">${cols(40, 40, 20)}<thead><tr><th>Player</th><th>From</th><th class="num">Level</th></tr></thead>
+    <table class="fixed">${cols(40, 40, 20)}<thead><tr><th>Player</th><th>From</th><th>Level</th></tr></thead>
     <tbody>${rows.map(([n, o, lvl]) =>
-      `<tr><td>${n}</td><td>${o}</td><td class="num">${lvl}</td></tr>`).join("")}</tbody></table>`).join("");
+      `<tr><td>${n}</td><td>${o}</td><td>${lvl}</td></tr>`).join("")}</tbody></table>`).join("");
   const stats = `<div class="statRow">
     <div class="stat"><div class="v">${t.retention != null ? t.retention + "%" : ""}</div><div class="lbl">Minutes retained</div></div>
     <div class="stat"><div class="v">${t.frMin != null ? t.frMin + "%" : ""}</div><div class="lbl">FR share of minutes</div></div></div>`;
@@ -1508,10 +1521,10 @@ function devCard(t) {
   const vsTyp = (rb, exp) => rb == null || exp == null ? ""
     : `<b style="color:${rb - exp >= 0 ? "#1e7d3c" : "#b34e18"}">${rb - exp >= 0 ? "+" : ""}${(rb - exp).toFixed(1)}</b>`;
   const tables = seasons.map(([label, rows], i) => `<h3${i ? ' style="margin-top:14px"' : ""}>Player development: returning players, ${label}</h3>
-    <table class="fixed">${cols(26, 12, 22, 22, 18)}<thead><tr><th>Player</th><th class="num">Class</th>
+    <table class="fixed">${cols(26, 12, 22, 22, 18)}<thead><tr><th>Player</th><th class="code">Class</th>
       <th class="num">Minutes</th><th class="num">Prod / 30 min</th>
       <th class="num" title="Year-over-year rate change compared with the average D3 player who started at the same production level and class. This is the fair comparison once regression to the mean is removed.">vs typical</th></tr></thead>
-    <tbody>${rows.map(([p, cls, ma, mb, ra, rb, exp]) => `<tr><td>${p}</td><td class="num">${cls}</td>
+    <tbody>${rows.map(([p, cls, ma, mb, ra, rb, exp]) => `<tr><td>${p}</td><td class="code">${cls}</td>
       <td class="num"${ma == null || mb == null ? "" : ` data-sort="${mb - ma}"`}>${fmtD(ma, mb, 0)}</td>
       <td class="num"${ra == null || rb == null ? "" : ` data-sort="${rb - ra}"`}>${fmtD(ra, rb, 1)}</td>
       <td class="num">${vsTyp(rb, exp)}</td></tr>`).join("")}</tbody></table>`).join("");
@@ -1525,9 +1538,9 @@ function devCard(t) {
 
 function coachCard(t) {
   const rows = t.detail.coaches.map(([n, s, e]) => `<tr><td>${n}</td>
-    <td class="num">${s || ""}</td><td class="num">${e || "current"}</td></tr>`).join("");
+    <td>${s || ""}</td><td>${e || "current"}</td></tr>`).join("");
   return `<div class="dcard"><h3>Head coaching history</h3>
-    <table><thead><tr><th>Coach</th><th class="num">From</th><th class="num">Through</th></tr></thead>
+    <table><thead><tr><th>Coach</th><th>From</th><th>Through</th></tr></thead>
     <tbody>${rows || '<tr><td colspan="3">No coaching records.</td></tr>'}</tbody></table>
     <div class="note">The Coaching grade measures the stability of this position over the last 10 years.
     Stability usually signals overall program health.</div></div>`;
@@ -1537,12 +1550,12 @@ function honorsRosterCard(t) {
   const d = t.detail;
   const aa = bySeason(d.allAmericans, 3).map(([ssn, rows]) => `<h3 style="margin-top:14px">All-America honors, ${ssn}</h3>
     <table class="fixed">${cols(50, 25, 25)}<thead>
-    <tr><th>Player</th><th class="num">Team</th><th class="num">Type</th></tr></thead>
+    <tr><th>Player</th><th>Team</th><th>Type</th></tr></thead>
     <tbody>${rows.map(([p, des, ty]) =>
-      `<tr><td>${p}</td><td class="num">${des}</td><td class="num">${ty}</td></tr>`).join("")}</tbody></table>`).join("");
-  const roster = d.roster.length ? `<table><thead><tr><th>Player</th><th class="num">Class</th>
+      `<tr><td>${p}</td><td>${des}</td><td>${ty}</td></tr>`).join("")}</tbody></table>`).join("");
+  const roster = d.roster.length ? `<table><thead><tr><th>Player</th><th class="code">Class</th>
     <th class="num">Ht</th><th class="num">Min</th><th class="num">Pts</th><th class="num">Reb</th><th class="num">Ast</th></tr></thead>
-    <tbody>${d.roster.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2] || ""}</td>
+    <tbody>${d.roster.map(r => `<tr><td>${r[0]}</td><td class="code">${r[1]}</td><td class="num">${r[2] || ""}</td>
       ${r.slice(3).map(v => `<td class="num">${v ?? ""}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
   if (!aa && !roster) return "";
   return `<div class="dcard"><h3>${CUR_LABEL} roster${d.pollRank ? " · #" + d.pollRank + " in the D3hoops poll" : ""}</h3>${roster}${aa}</div>`;
@@ -1745,7 +1758,7 @@ function makeSortable(root) {
         rows.forEach(r => body.appendChild(r));
         heads.forEach(h => { h.setAttribute("aria-sort", "none"); h.querySelector(".dir")?.remove(); });
         th.setAttribute("aria-sort", asc ? "ascending" : "descending");
-        th.insertAdjacentHTML("beforeend", `<span class="dir">${asc ? "▲" : "▼"}</span>`);
+        th.insertAdjacentHTML(th.classList.contains("num") ? "afterbegin" : "beforeend", `<span class="dir">${asc ? "▲" : "▼"}</span>`);
       };
       th.addEventListener("click", go);
       th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
