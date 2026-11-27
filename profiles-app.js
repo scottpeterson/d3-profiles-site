@@ -1,6 +1,7 @@
-// Sign-in and data loading for School Report Cards. app.html (built by
-// generate_school_profiles.py --app) calls PROFILES.loadSchools() before it
-// draws anything and PROFILES.loadDetails() when a profile opens.
+// Sign-in and data loading for School Report Cards. The build
+// script generate_school_profiles.py --app writes app.html. That
+// page calls PROFILES.loadSchools() before it draws anything and
+// PROFILES.loadDetails() when a profile opens.
 (function () {
   const cfg = window.PROFILES_CONFIG;
   const configured = cfg && !cfg.supabaseUrl.startsWith("SET_");

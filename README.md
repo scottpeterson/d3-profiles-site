@@ -1,5 +1,7 @@
 # D3 WBB School Report Cards site
 
+<!-- ste-allow: WBB -->
+
 Static site for `profiles.thed3statlab.com`. Design and launch steps:
 `~/projects/d3-bball-npi/docs/BACKEND_PLAN.md` and
 `~/projects/d3-bball-npi/plans/profiles_launch.md`.
@@ -9,9 +11,9 @@ Static site for `profiles.thed3statlab.com`. Design and launch steps:
 | File | Purpose |
 |---|---|
 | `index.html` | Public landing page with the buy button |
-| `signin.html` | Email sign-in; sign-in links land here, then open the app |
+| `signin.html` | Email sign-in. Sign-in links land here, then open the app |
 | `thanks.html` | Page Stripe returns to after payment |
-| `app.html` | The report, built by `generate_school_profiles.py --app ~/projects/d3-profiles-site`. Holds no school data; loads it from Supabase after sign-in |
+| `app.html` | The report, built by `generate_school_profiles.py --app ~/projects/d3-profiles-site`. Holds no school data. It loads the data from Supabase after sign-in |
 | `profiles-app.js` | Sign-in, data loading, and profile fetches |
 | `config.js` | Supabase URL, public (anon) key, Stripe Payment Link, price label |
 | `site.css` | Styles for the landing, sign-in, and thank-you pages |
