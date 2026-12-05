@@ -146,8 +146,8 @@ h3.subhead { font-size: 20px; margin-top: 32px; }
 .schoolList .sname { display: block; font-weight: 500; }
 .schoolList .smeta, .schoolList .alias { display: block; font-size: 14px; color: var(--ink-3); }
 .schoolList li.out .smeta { color: var(--warn-ink); }
-.tableCard { margin-top: 16px; padding: 8px 20px; overflow-x: auto; }
-table.excluded { width: 100%; border-collapse: collapse; }
+.tableCard { width: fit-content; max-width: 100%; margin-top: 16px; padding: 8px 20px; overflow-x: auto; }
+table.excluded { width: auto; border-collapse: collapse; }
 table.excluded th, table.excluded td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
 table.excluded tr:last-child td { border-bottom: 0; }
 table.excluded th { font-size: 14px; color: var(--ink-3); font-weight: 600; }
