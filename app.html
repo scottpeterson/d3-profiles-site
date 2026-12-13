@@ -8,12 +8,13 @@
 <meta name="color-scheme" content="light">
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#17325e">
-<meta name="ste-allow" content="III">
+<meta name="ste-allow" content="III, WBB, FR">
+<!-- ste-keep: cliche Any field = Fixed name -->
 <title>D3 WBB School Report Cards</title>
 <style>
   :root {
     --ink: #1a2230; --ink-2: #4a5568; --ink-3: #5f6b7a; --field-line: #7b8594;
-    --surface: #f5f7fa; --card: #ffffff; --line: #e3e8ef;
+    --surface: #f5f7fa; --card: #ffffff; --line: #e3e8ef; --edge: rgba(37,39,59,.1);
     --accent: #1e5fd6;
     /* Grade chips: blue -> gray -> orange diverging scale. Letters are the
        primary encoding; colors validated for CVD + normal-vision separation
@@ -46,8 +47,8 @@
                   align-items: start; margin: 0 0 16px; }
   .priorities { position: sticky; top: 12px; }
   .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .control { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-             padding: 14px 16px 16px; box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+  .control { background: var(--card); border:1px solid transparent; border-radius: 10px;
+             padding: 14px 16px 16px; box-shadow:0 0 0 1px var(--edge),0 1px 3px rgba(16,24,40,.06); }
   .control h2 { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600;
                 color: var(--ink); }
   .cicon { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
@@ -117,8 +118,8 @@
   .control h2 .info:hover { background: #e8effc; color: #1a4fb4; border-color: #1a4fb4; }
   .control h2 .info[aria-expanded="true"] { background: #1a4fb4; color: #fff; }
   .control > .infoPop { position: absolute; z-index: 30; top: 54px; left: 8px; right: 8px; margin: 0;
-             max-height: 380px; overflow-y: auto; background: var(--card); border: 1px solid var(--field-line);
-             border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(16,24,40,.18);
+             max-height: 380px; overflow-y: auto; background: var(--card); border:1px solid transparent;
+             border-radius: 10px; padding: 12px 14px; box-shadow:0 0 0 1px var(--edge),0 8px 24px rgba(16,24,40,.18);
              font-size: 12px; color: var(--ink-2); line-height: 1.45; }
   .infoPop > * { margin: 0; }
   .infoPop > * + * { margin-top: 8px; }
@@ -234,13 +235,13 @@
   .hero h2 { font-size: 32px; margin: 0; letter-spacing: -.02em; }
   .hmascot { font-style: italic; font-size: 16px; margin-top: 2px; }
   .hsub { font-size: 14px; margin-top: 8px; }
-  .dcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-top: 16px;
-           box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+  .dcard { background: var(--card); border:1px solid transparent; border-radius: 14px; padding: 18px 20px; margin-top: 16px;
+           box-shadow:0 0 0 1px var(--edge),0 1px 3px rgba(16,24,40,.06); }
   .dcard h3 { font-size: 16px; margin: 0 0 12px; }
   .dcard table { width: 100%; border-collapse: collapse; font-size: 12px; }
   /* Stacked per-season tables share fixed column widths so their columns line up */
   .dcard table.fixed { table-layout: fixed; }
-  .dcard table.fixed td { overflow-wrap: anywhere; }
+  .dcard table.fixed td { overflow-wrap: break-word; }
   .dcard th { text-align: left; font-size: 12px;
               color: var(--ink-3); padding: 4px 6px;
               border-bottom: 1px solid var(--line); background: none; position: static; }
@@ -387,15 +388,15 @@
   <section data-topic="priorities" class="control priorities">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>Ranking priorities</h2>
     <p class="cnote">Set each slider by how much that grade matters to you. Set a grade to 0 to drop it from the ranking.</p>
-    <div class="weight"><span>Reg. season</span><input type="range" id="w-reg" min="0" max="10" value="5"><output id="o-reg">5</output></div>
-    <div class="weight"><span>Tournament</span><input type="range" id="w-trn" min="0" max="10" value="5"><output id="o-trn">5</output></div>
-    <div class="weight"><span>Coaching stability</span><input type="range" id="w-coach" min="0" max="10" value="5"><output id="o-coach">5</output></div>
-    <div class="weight"><span>Roster stability</span><input type="range" id="w-roster" min="0" max="10" value="5"><output id="o-roster">5</output></div>
-    <div class="weight"><span>Academics</span><input type="range" id="w-acad" min="0" max="10" value="5"><output id="o-acad">5</output></div>
-    <div class="weight"><span>Player development</span><input type="range" id="w-dev" min="0" max="10" value="5"><output id="o-dev">5</output></div>
-    <div class="weight"><span>Athletic dept.</span><input type="range" id="w-ath" min="0" max="10" value="5"><output id="o-ath">5</output></div>
-    <div class="weight"><span>Net price</span><input type="range" id="w-cost" min="0" max="10" value="5"><output id="o-cost">5</output></div>
-    <div class="weight"><span>School finances</span><input type="range" id="w-health" min="0" max="10" value="5"><output id="o-health">5</output></div>
+    <div class="weight"><span>Reg. season</span><input type="range" aria-label="Reg. season" id="w-reg" min="0" max="10" value="5"><output id="o-reg">5</output></div>
+    <div class="weight"><span>Tournament</span><input type="range" aria-label="Tournament" id="w-trn" min="0" max="10" value="5"><output id="o-trn">5</output></div>
+    <div class="weight"><span>Coaching stability</span><input type="range" aria-label="Coaching stability" id="w-coach" min="0" max="10" value="5"><output id="o-coach">5</output></div>
+    <div class="weight"><span>Roster stability</span><input type="range" aria-label="Roster stability" id="w-roster" min="0" max="10" value="5"><output id="o-roster">5</output></div>
+    <div class="weight"><span>Academics</span><input type="range" aria-label="Academics" id="w-acad" min="0" max="10" value="5"><output id="o-acad">5</output></div>
+    <div class="weight"><span>Player development</span><input type="range" aria-label="Player development" id="w-dev" min="0" max="10" value="5"><output id="o-dev">5</output></div>
+    <div class="weight"><span>Athletic dept.</span><input type="range" aria-label="Athletic dept." id="w-ath" min="0" max="10" value="5"><output id="o-ath">5</output></div>
+    <div class="weight"><span>Net price</span><input type="range" aria-label="Net price" id="w-cost" min="0" max="10" value="5"><output id="o-cost">5</output></div>
+    <div class="weight"><span>School finances</span><input type="range" aria-label="School finances" id="w-health" min="0" max="10" value="5"><output id="o-health">5</output></div>
   </section>
 <div class="controls">
   <section data-topic="location" class="control tall">
@@ -412,14 +413,14 @@
       <label><input type="checkbox" value="ruralRemote" checked> Distant or remote rural</label>
     </div>
     <h3>Near a city of</h3>
-    <select id="citySize">
+    <select aria-label="Near a city of" id="citySize">
       <option value="0">50,000+ people</option>
       <option value="1">100,000+ people</option>
       <option value="2" selected>250,000+ people</option>
       <option value="3">1,000,000+ people</option>
     </select>
     <h3>Max miles to a city that size</h3>
-    <div class="rangeRow"><input type="range" id="cityMi" min="10" max="160" step="10" value="160"><span id="cityMiLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Max miles to a city that size" type="range" id="cityMi" min="10" max="160" step="10" value="160"><span id="cityMiLabel">Any</span></div>
   </section>
   <section data-topic="graduate" class="control tall">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l10-5 10 5-10 5z"/><path d="M6 11.5v4.5c3.2 2.2 8.8 2.2 12 0v-4.5M22 9.5v5.5"/></svg></span>Graduate study</h2>
@@ -431,7 +432,7 @@
       <label><input type="checkbox" value="Doctorate" checked> Doctorate</label>
     </div>
     <h3>Awards a master's in</h3>
-    <select id="gradField"><option value="">Any field, or none</option></select>
+    <select aria-label="Awards a master's in" id="gradField"><option value="">Any field, or none</option></select>
     <p class="cnote">The federal survey behind this filter does not track combined bachelor's and master's programs, often called 4+1 programs. Check the school's catalog for those.</p>
   </section>
   <section data-topic="majors" class="control tall">
@@ -442,28 +443,28 @@
   <section data-topic="find" class="control mid">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>Find a school</h2>
     <h3>Name, conference, or mascot</h3>
-    <input type="search" id="search" placeholder="School, conference, or mascot…">
+    <input aria-label="Name, conference, or mascot" type="search" id="search" placeholder="School, conference, or mascot…">
     <h3>State</h3>
-    <select id="state"><option value="">Any state</option></select>
+    <select aria-label="State" id="state"><option value="">Any state</option></select>
     <h3>Distance from home</h3>
     <div class="homeRow">
-      <input type="text" id="homeZip" inputmode="numeric" maxlength="5" placeholder="Home ZIP">
+      <input aria-label="Distance from home" type="text" id="homeZip" inputmode="numeric" maxlength="5" placeholder="Home ZIP">
       <button type="button" id="geoBtn" title="Use my location">&#128205;</button>
     </div>
     <div id="homeStatus"></div>
     <h3>Min miles from home</h3>
-    <div class="rangeRow"><input type="range" id="distMin" min="0" max="1500" step="50" value="0"><span id="distMinLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Min miles from home" type="range" id="distMin" min="0" max="1500" step="50" value="0"><span id="distMinLabel">Any</span></div>
     <h3>Max miles from home</h3>
-    <div class="rangeRow"><input type="range" id="dist" min="50" max="1550" step="50" value="1550"><span id="distLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Max miles from home" type="range" id="dist" min="50" max="1550" step="50" value="1550"><span id="distLabel">Any</span></div>
   </section>
   <section data-topic="finances" class="control mid">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16.5V12M12 16.5V8M17 16.5V4.5"/></svg></span>School finances</h2>
     <h3>Undergrad enrollment, 2013 to 2023</h3>
-    <select id="enrollChg">
+    <select aria-label="Undergrad enrollment, 2013 to 2023" id="enrollChg">
       <option value="">Any change</option>
       <option value="-25">Fell less than 25%</option>
       <option value="-10">Fell less than 10%</option>
-      <option value="0">Grew or held</option>
+      <option value="0">Grew or stayed level</option>
     </select>
     <h3>Federal oversight</h3>
     <div class="checks one" id="fedChecks">
@@ -485,7 +486,7 @@
       <label><input type="checkbox" value="yes" checked> Affiliated</label>
       <label><input type="checkbox" value="no" checked> Not applicable</label>
     </div>
-    <p class="cnote">Each school reports its own affiliation to IPEDS, or Not applicable. The profile shows the value.</p>
+    <p class="cnote">Each school reports its own affiliation to the Integrated Postsecondary Education Data System (IPEDS), or Not applicable. The profile shows the value.</p>
     <h3>Student body</h3>
     <div class="checks" id="genderChecks">
       <label><input type="checkbox" value="Women" checked> Women's college</label>
@@ -502,7 +503,7 @@
   <section data-topic="cost" class="control short">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 1.9 0 2.6 5.6 1.4 5.6 4.2 0 1.1-1.2 2-2.8 2-1.3 0-2.4-.5-2.9-1.5M12 6v12"/></svg></span>Cost</h2>
     <h3>Family income</h3>
-    <select id="income">
+    <select aria-label="Family income" id="income">
       <option value="">All families</option>
       <option value="0">$0 to $30,000</option>
       <option value="1">$30,001 to $48,000</option>
@@ -511,16 +512,16 @@
       <option value="4">Over $110,000</option>
     </select>
     <h3>Max net price</h3>
-    <div class="rangeRow"><input type="range" id="netMax" min="5000" max="60000" step="2500" value="60000"><span id="netMaxLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Max net price" type="range" id="netMax" min="5000" max="60000" step="2500" value="60000"><span id="netMaxLabel">Any</span></div>
     <h3>Max tuition and fees</h3>
-    <div class="rangeRow"><input type="range" id="tuition" min="10000" max="70000" step="2500" value="70000"><span id="tuitionLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Max tuition and fees" type="range" id="tuition" min="10000" max="70000" step="2500" value="70000"><span id="tuitionLabel">Any</span></div>
   </section>
   <section data-topic="athletics" class="control short">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6M12 13v3.5M8.5 20h7M10 16.5h4V20h-4z"/></svg></span>Basketball and athletics</h2>
     <h3>Min NCAA trips, last 10 years</h3>
-    <div class="rangeRow"><input type="range" id="ncaa" min="0" max="9" step="1" value="0"><span id="ncaaLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Min NCAA trips, last 10 years" type="range" id="ncaa" min="0" max="9" step="1" value="0"><span id="ncaaLabel">Any</span></div>
     <h3>Directors' Cup, all sports</h3>
-    <select id="cupTop">
+    <select aria-label="Directors' Cup, all sports" id="cupTop">
       <option value="0">Any finish</option>
       <option value="25">Top 25</option>
       <option value="50">Top 50</option>
@@ -532,9 +533,9 @@
   <section data-topic="academics" class="control short">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3-1 6-.7 9 1.2 3-1.9 6-2.2 9-1.2V19c-3-1-6-.7-9 1.2-3-1.9-6-2.2-9-1.2z"/><path d="M12 6.7v13.5"/></svg></span>Academics</h2>
     <h3>Max acceptance rate</h3>
-    <div class="rangeRow"><input type="range" id="accept" min="10" max="100" step="5" value="100"><span id="acceptLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Max acceptance rate" type="range" id="accept" min="10" max="100" step="5" value="100"><span id="acceptLabel">Any</span></div>
     <h3>Min first-year retention</h3>
-    <div class="rangeRow"><input type="range" id="retMin" min="50" max="95" step="5" value="50"><span id="retMinLabel">Any</span></div>
+    <div class="rangeRow"><input aria-label="Min first-year retention" type="range" id="retMin" min="50" max="95" step="5" value="50"><span id="retMinLabel">Any</span></div>
   </section>
 </div>
 </div>
@@ -593,7 +594,7 @@ Graded by distance from the D3 average. Source: IPEDS 2023.">Acad.</th>
 • Production rate: points + rebounds + assists per 30 minutes, for 100+ minutes in both seasons.
 • Role: minutes played.
 
-Each is compared with the typical D3 player at the same starting level and class. Holding an elite rate counts as development, and routine first-year-to-sophomore gains don't inflate the grade.
+Each is compared with the typical D3 player at the same starting level and class. Keeping an elite rate counts as development, and routine first-year-to-sophomore gains don't inflate the grade.
 
 Minutes-weighted across every offseason from 2023-24 to 2025-26. Graded by distance from the D3 average.">Develop.</th>
     <th class="code" data-key="ath" data-tip="Strength of the whole athletic department, every sport.
@@ -683,7 +684,7 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
   rate (pts+reb+ast per 30 min) and role (minutes). Each is measured against the typical D3
   progression for a player at the same starting level and class, which removes regression to
   the mean.</p>
-  <p>Holding an elite rate counts as development. A routine bounce from a low base earns no
+  <p>Keeping an elite rate counts as development. A routine bounce from a low base earns no
   credit. The grade weights players by minutes, across every offseason from 2023-24 to 2025-26. A season counts once it is
   finished.</p>
   <p data-topic="athletics"><strong>Athletic dept.:</strong> average Learfield Directors' Cup points per season across
@@ -699,7 +700,7 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
   <p data-topic="finances"><strong>School finances:</strong> the change in undergraduate enrollment from fall 2013 to
   fall 2023. The second measure is the endowment per full-time-equivalent student at the end of
   fiscal year 2023. Both come from IPEDS. Each is measured on a log scale, so a school that doubled and a school
-  that halved sit the same distance from no change. The two count equally.</p>
+  that halved are the same distance from no change. The grade weights the two measures equally.</p>
   <p data-topic="finances">Some campuses merged and now report as one school, such as the three Vermont State
   campuses. Their 2013 count covers one campus and their 2023 count covers the merged school, so
   we leave their enrollment change blank. Some campuses report their endowment through a parent
@@ -764,11 +765,11 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
       <tr data-topic="finances"><td>Financial responsibility composite score</td><td><a href="https://studentaid.gov/data-center/school/composite-scores" target="_blank" rel="noopener">Federal Student Aid</a>, U.S. Department of Education</td><td>Newest fiscal year listed, 2021 to 2023</td></tr>
       <tr data-topic="finances"><td>Heightened Cash Monitoring</td><td><a href="https://studentaid.gov/data-center/school/hcm" target="_blank" rel="noopener">Federal Student Aid</a>, U.S. Department of Education</td><td>June 1, 2026</td></tr>
       <tr data-topic="athletics"><td>Directors' Cup</td><td><a href="https://nacda.com/sports/2018/7/17/directorscup-nacda-directorscup-previous-standings-html.aspx" target="_blank" rel="noopener">NACDA</a> final Division III standings</td><td>2014-15 to 2025-26</td></tr>
-      <tr><td>Season records</td><td><a href="https://stats.ncaa.org/" target="_blank" rel="noopener">stats.ncaa.org</a>, plus game results for the current season</td><td>Every season on file</td></tr>
+      <tr><td>Season records</td><td><a href="https://stats.ncaa.org/" target="_blank" rel="noopener">stats.ncaa.org</a>, plus game results for the current season</td><td>1928-29 to 2026-27</td></tr>
       <tr data-topic="athletics"><td>NCAA Tournament history</td><td>NCAA Division III tournament results</td><td>1982 to present</td></tr>
       <tr><td>D3hoops poll rank</td><td><a href="https://www.d3hoops.com/" target="_blank" rel="noopener">D3hoops.com</a> Top 25 poll</td><td>2026-27</td></tr>
-      <tr><td>Head coaches</td><td>Each team's athletics website</td><td>Every season on file</td></tr>
-      <tr><td>Rosters, class years, minutes, player stats</td><td>Each team's roster and statistics pages</td><td>Every season on file</td></tr>
+      <tr><td>Head coaches</td><td>Each team's athletics website</td><td>1928-29 to 2026-27</td></tr>
+      <tr><td>Rosters, class years, minutes, player stats</td><td>Each team's roster and statistics pages</td><td>2023-24 to 2026-27</td></tr>
       <tr><td>Playing style</td><td>Computed by us from game box scores, blended with a preseason projection over a team's first eight games</td><td>2026-27</td></tr>
       <tr data-topic="school"><td>Women's college or coed</td><td><a href="https://www.womenscolleges.org/colleges" target="_blank" rel="noopener">Women's College Coalition</a> member list, with two exceptions in the method notes. Men's share from <a href="https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx" target="_blank" rel="noopener">IPEDS</a> Fall Enrollment.</td><td>Member list: November 9, 2026. Enrollment: fall 2023.</td></tr>
     </tbody>
@@ -827,7 +828,7 @@ function netFor(t) {
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n == null ? "" : n.toLocaleString("en-US");
 const sig = (z) => (z >= 0 ? "+" : "") + z.toFixed(2) + "σ";
-// English ordinal for a percentile: 1st, 2nd, 3rd, 11th, 12th, 13th, 21st, 22nd.
+// English ordinal for a percentile, for example 1st, 2nd, 3rd, 11th, 12th, 13th, 21st, and 22nd.
 const ordinal = (n) => {
   const k = Math.round(n), t = k % 100;
   const suffix = t >= 11 && t <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"}[k % 10] || "th");
@@ -941,7 +942,7 @@ const SORT_VALUE = {
   tuition: t => t.tuition,
 };
 const STRING_KEYS = new Set(["team", "coachName", "setting"]);
-// Strings read naturally ascending; numbers lead with the biggest
+// Strings sort from A to Z by default. Numbers sort from high to low.
 let sort = { key: "score", dir: "desc" };
 let lastRanked = [], lastAside = [];
 
@@ -999,7 +1000,7 @@ document.querySelectorAll("thead th[data-tip]").forEach(th => {
 
 // Frozen columns and the following header for the ranking table (see the
 // .tableScroll CSS). sizeFrozen measures the first two columns, so the third
-// sticks where the second ends; followHeader keeps the header cells over the
+// sticks where the second ends. followHeader keeps the header cells over the
 // rows while the table scrolls past the top of the viewport.
 const scroller = document.querySelector(".tableScroll");
 const headCells = [...scroller.querySelectorAll("thead th")];
@@ -1076,7 +1077,7 @@ function recompute() {
   const zipTyped = $("homeZip").value.trim();
   $("homeStatus").textContent = home ? "straight-line miles from " + home.label
     : /^\d{5}$/.test(zipTyped) ? "ZIP not recognized. Try another."
-    : "Type a ZIP code or tap 📍 to turn on the distance filter.";
+    : "Type a ZIP code or tap 📍 to use the distance filter.";
   try { localStorage.setItem("d3home", JSON.stringify({ zip: zipTyped, geo: geoHome })); } catch (e) {}
   for (const t of DATA) {
     t._mi = home && t.lat != null ? Math.round(milesBetween(home.pt, [t.lat, t.lon])) : null;
@@ -1123,9 +1124,9 @@ function recompute() {
     t._score = totalW === 0 ? 0
       : COMP_KEYS.reduce((s, k) => s + w[k] * t.comps[k], 0) / totalW;
   }
-  // Overall grade re-standardizes the composite within the filtered set, so
-  // it stays magnitude-based: an outlier score stands apart from the pack
-  // no matter which column the table is sorted by
+  // The "Overall" grade re-standardizes the composite within the filtered set.
+  // The grade then stays magnitude-based. An outlier score stands apart from
+  // the other schools, whichever column sorts the table.
   const n = rows.length;
   const mean = rows.reduce((s, t) => s + t._score, 0) / (n || 1);
   const sd = Math.sqrt(rows.reduce((s, t) => s + (t._score - mean) ** 2, 0) / (n || 1));
@@ -1216,7 +1217,7 @@ function renderCompareBar() {
       <b data-unpin="${s}" title="Remove">✕</b></span>`;
   }).join("");
   bar.innerHTML = `<span>Compare:</span>${chips}
-    <button id="compareBtn" ${pinned.size < 2 ? "disabled" : ""}>Compare ${pinned.size} schools →</button>
+    <button id="compareBtn" ${pinned.size < 2 ? "disabled" : ""}>Compare ${pinned.size} schools</button>
     <button id="clearPins" type="button">Clear all</button>
     ${pinned.size < 3 ? '<span style="color:var(--ink-3)">pin up to 3 with the ☆ column</span>' : ""}`;
   bar.querySelectorAll("[data-unpin]").forEach(el =>
@@ -1531,7 +1532,7 @@ function devCard(t) {
   return `<div class="dcard">${tables}
     <div class="note">Production = points + rebounds + assists per 30 minutes (rates shown for 100+ minute
     seasons). "vs typical" measures each returner against the average D3 progression from the same starting
-    rate and class. A star holding an elite rate scores positive. A routine bounce from a low base earns no credit.
+    rate and class. A star who keeps an elite rate scores positive. A routine bounce from a low base earns no credit.
     The Development grade weights these residuals by minutes, plus minutes growth beyond the typical
     progression, across every offseason from 2023-24 to 2025-26.</div></div>`;
 }
@@ -1719,11 +1720,11 @@ function renderCompare(ts) {
     <div class="note">The better value in each row has a green background. For a grade, the higher σ is better. Click a school's header for its full profile.</div></div></div>`;
 }
 
-// The standalone report carries every profile in the page. The subscriber
+// The standalone report has every profile in the page. The subscriber
 // app (generate_school_profiles.py --app) fetches a profile when it opens.
 const loadDetails = window.PROFILES ? window.PROFILES.loadDetails : async () => {};
-// Profile card tables sort like the rankings table (design rule 2026-10-04): click or Enter on a header,
-// numbers first from high to low, text from A to Z, blanks always last.
+// Profile card tables sort like the rankings table (design rule 2026-10-04). A click or Enter on a
+// header sorts the column. Numbers sort high first, text sorts alphabetically, and blanks are always last.
 const CLASS_ORDER = {FR: 1, SO: 2, JR: 3, SR: 4, GR: 5};
 function cellKey(td) {
   if (td.dataset.sort != null) return parseFloat(td.dataset.sort);
@@ -1787,7 +1788,7 @@ async function syncDetail() {
     const wasOpen = $("detail").classList.contains("open");
     $("detail").classList.remove("open");
     document.body.classList.remove("noscroll");
-    // an empty hash makes the browser jump to the top; put the list back where it was
+    // An empty hash makes the browser jump to the top. Put the list back where it was.
     if (wasOpen) window.scrollTo(0, listScrollY);
   }
 }
