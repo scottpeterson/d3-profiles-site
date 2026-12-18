@@ -35,3 +35,7 @@ uv run python publish_profiles.py
 ```
 
 Update the program count on the landing page (411 for 2026-27) when it changes.
+
+## Design and writing checks
+
+`app.html` opens the sign-in page for a visitor who is not signed in, so the rendered checks cannot measure it. Run them on `~/projects/d3-bball-npi/reports/school_profiles.html`, which `generate_school_profiles.py` builds from the same code with the school data in the page.

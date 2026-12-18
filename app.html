@@ -53,6 +53,8 @@
              padding: 14px 16px 16px; box-shadow:0 0 0 1px var(--edge),0 1px 3px rgba(16,24,40,.06); }
   .control h2 { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 600;
                 color: var(--ink); }
+  /* The gold trophy beside a national title, in the colors of the trophy emoji it replaces. */
+  .trophy { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 4px; }
   .cicon { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
            background: #e8effc; color: #1a4fb4; }
   /* One vertical rhythm for everything inside a card: 8px between items, 16px above a
@@ -1476,7 +1478,7 @@ function tournamentCard(t) {
   if (!runs.length) return `<div class="dcard"><h3>NCAA Tournament history</h3>
     <p class="note">No NCAA Tournament appearances on record (1982-present).</p></div>`;
   const rows = runs.map(([y, rnd, w, champ]) => `<tr>
-    <td>${y}</td><td>${champ ? "<strong>National Champion</strong>" : "Reached " + rnd}</td>
+    <td>${y}</td><td>${champ ? "<svg class='trophy' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 5H4.5v1.5A3.5 3.5 0 0 0 8 10M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10' fill='none' stroke='#B8860B' stroke-width='1.75'/><path d='M7 3h10v5.5a5 5 0 0 1-10 0z' fill='#B8860B'/><rect x='11' y='13' width='2' height='4' fill='#B8860B'/><rect x='7.5' y='17' width='9' height='3.5' rx='1' fill='#8A6508'/></svg><strong>National Champion</strong>" : "Reached " + rnd}</td>
     <td class="num">${w}</td></tr>`).join("");
   return `<div class="dcard"><h3>NCAA Tournament history: ${runs.length} appearance${runs.length > 1 ? "s" : ""}</h3>
     <table><thead><tr><th>Year</th><th>Result</th><th class="num">Wins</th></tr></thead>
