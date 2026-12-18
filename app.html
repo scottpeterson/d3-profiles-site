@@ -26,14 +26,16 @@
     --chip-f-bg: #b34e18; --chip-f-ink: #ffffff;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.45 IBM Plex Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  h1, h2, h3, h4 { line-height: 1.2; }
+  button, input, select, textarea { font-family: inherit; }
+  body { margin: 0; font: 1rem/1.5 IBM Plex Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
          color: var(--ink); background: var(--surface); }
   header { background: linear-gradient(135deg, #17325e, #1e5fd6); color: #fff; padding: 22px 28px;
            display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  header h1 { margin: 0 0 4px; font-size: 24px; }
-  header p { margin: 0; opacity: .85; font-size: 14px; }
+  header h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  header p { margin: 0; opacity: .85; font-size: .875rem; }
   header .hbtn { flex: none; color: #fff; border: 1px solid rgba(255, 255, 255, .75); border-radius: 8px;
-                 min-height: 36px; padding: 6px 14px; font-size: 14px; font-weight: 600; text-decoration: none;
+                 min-height: 36px; padding: 6px 14px; font-size: 1rem; font-weight: 600; text-decoration: none;
                  display: inline-flex; align-items: center; white-space: nowrap; }
   header .hbtn:hover { background: rgba(255, 255, 255, .14); }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 16px 20px 60px; }
@@ -45,11 +47,11 @@
      stretching to a tall one. */
   .controlsWrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px;
                   align-items: start; margin: 0 0 16px; }
-  .priorities { position: sticky; top: 12px; }
-  .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .control.priorities { position: sticky; top: 12px; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 12px; }
   .control { background: var(--card); border:1px solid transparent; border-radius: 10px;
              padding: 14px 16px 16px; box-shadow:0 0 0 1px var(--edge),0 1px 3px rgba(16,24,40,.06); }
-  .control h2 { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600;
+  .control h2 { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 600;
                 color: var(--ink); }
   .cicon { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
            background: #e8effc; color: #1a4fb4; }
@@ -60,41 +62,42 @@
   .control > h2 + * { margin-top: 12px; }
   .control > * + h3 { margin-top: 16px; }
   .control > h3 + * { margin-top: 6px; }
-  .control .cnote { font-size: 12px; color: var(--ink-3); }
-  .control h3 { font-size: 12px; color: var(--ink-3); }
-  .weight { display: grid; grid-template-columns: 92px minmax(0, 1fr) 24px; gap: 8px; align-items: center;
-            font-size: 12px; color: var(--ink-2); }
+  .control .cnote { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); }
+  .control h3 { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); }
+  .weight { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr) 1.5rem; gap: 8px; align-items: center;
+            font-size: .75rem; letter-spacing: .027em; color: var(--ink-2); }
   .weight input { width: 100%; accent-color: var(--accent); }
   .weight output { text-align: center; font-variant-numeric: tabular-nums; }
   /* Checkboxes in aligned columns, two per row; a long label wraps under its own text. */
   .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
   .checks.one { grid-template-columns: 1fr; }
-  .checks label { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: var(--ink-2);
+  .checks label { display: flex; align-items: flex-start; gap: 6px; font-size: .75rem; letter-spacing: .027em; color: var(--ink-2);
                   line-height: 1.35; }
   .checks input { accent-color: var(--accent); margin: 1px 0 0; flex: none; }
-  .rangeRow { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+  .rangeRow { display: flex; align-items: center; gap: 8px; font-size: .75rem; letter-spacing: .027em; color: var(--ink-2); }
   .rangeRow input[type=range] { width: 140px; accent-color: var(--accent); }
   .control input[type=range] { background: transparent; }
-  #search { padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px; font-size: 14px;
+  #search { padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px; font-size: 1rem;
             width: 100%; box-sizing: border-box; }
-  .control select { padding: 6px 40px 6px 8px; border: 1px solid var(--field-line); border-radius: 7px; font-size: 14px;
+  .control select { padding: 6px 40px 6px 8px; border: 1px solid var(--field-line); border-radius: 7px; font-size: 1rem;
            width: 100%; box-sizing: border-box; background-color: var(--card); color: var(--ink);
            -webkit-appearance:none;appearance:none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234a5568' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
            background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px; }
   .homeRow { display: flex; gap: 6px; }
-  #homeZip { padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px;
-             font-size: 14px; width: 110px; }
-  #geoBtn { border: 1px solid var(--field-line); background: var(--card); border-radius: 7px;
-            font-size: 14px; padding: 4px 9px; cursor: pointer; }
+  #homeZip { min-height: 32px; padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px;
+             font-size: 1rem; width: 8rem; }
+  #geoBtn { border: 1px solid var(--field-line); background: var(--card); color: var(--ink-2); border-radius: 7px;
+            min-width: 32px; min-height: 32px; padding: 0 8px; cursor: pointer; display: grid; place-items: center; }
+  #geoBtn svg { width: 18px; height: 18px; }
   #geoBtn:hover { border-color: var(--accent); }
-  #homeStatus { font-size: 12px; color: var(--ink-3); }
+  #homeStatus { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); }
   #resetAll { border: 1px solid #b3261e; border-radius: 8px; min-height: 32px;
-              background: #b3261e; color: #fff; font-size: 14px; font-weight: 600;
+              background: #b3261e; color: #fff; font-size: 1rem; font-weight: 600;
               padding: 8px 12px; cursor: pointer; }
   #resetAll:hover { background: #8f1e18; }
-  #account { font-size: 13px; color: var(--ink-2); margin-right: auto; }
+  #account { font-size: .875rem; color: var(--ink-2); margin-right: auto; }
   #savePdf, #signOut, .filterBar .btnLink { border: 1px solid var(--field-line); border-radius: 8px; min-height: 32px; background: var(--card);
-             color: var(--ink); font-size: 14px; font-weight: 600; padding: 8px 12px; cursor: pointer;
+             color: var(--ink); font-size: 1rem; font-weight: 600; padding: 8px 12px; cursor: pointer;
              text-decoration: none; display: inline-flex; align-items: center; box-sizing: border-box; }
   #savePdf:hover, #signOut:hover, .filterBar .btnLink:hover { border-color: var(--accent); }
   /* First-visit welcome (app only). */
@@ -104,12 +107,12 @@
   #welcome .wbody { padding: 24px 28px 8px; }
   /* The heading takes the dialog's opening focus (tabindex, autofocus) so the
      browser does not focus the first link, scroll to it, and ring it. */
-  #welcome h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; }
+  #welcome h2 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.25; }
   #welcome h2:focus { outline: none; }
-  #welcome p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  #welcome p { margin: 0 0 12px; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
   #welcome .wactions { display: flex; justify-content: flex-end; padding: 8px 28px 24px; }
   #welcomeGo { background: var(--accent); color: #fff; border: 0; border-radius: 8px; min-height: 44px;
-               padding: 10px 18px; font-size: 16px; font-weight: 600; cursor: pointer; }
+               padding: 10px 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
   #welcomeGo:hover { background: #1a4fb4; }
   /* "i" buttons open the method notes and sources tagged with the card's topic. */
   .control { position: relative; }
@@ -120,10 +123,10 @@
   .control > .infoPop { position: absolute; z-index: 30; top: 54px; left: 8px; right: 8px; margin: 0;
              max-height: 380px; overflow-y: auto; background: var(--card); border:1px solid transparent;
              border-radius: 10px; padding: 12px 14px; box-shadow:0 0 0 1px var(--edge),0 8px 24px rgba(16,24,40,.18);
-             font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+             font-size: .75rem; letter-spacing: .027em; color: var(--ink-2); line-height: 1.45; }
   .infoPop > * { margin: 0; }
   .infoPop > * + * { margin-top: 8px; }
-  .infoPop h4 { font-size: 12px; color: var(--ink-3); margin-top: 12px; }
+  .infoPop h4 { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); margin-top: 12px; }
   .infoPop ul { padding-left: 16px; }
   .infoPop li + li { margin-top: 4px; }
   .infoPop a { color: var(--accent); }
@@ -132,22 +135,22 @@
     @page { size: letter landscape; margin: 0.45in; }
     body { background: #fff; }
     body > *:not(#printView) { display: none !important; }
-    #printView { display: block; color: #1a2230; font-size: 10.5px; line-height: 1.4;
+    #printView { display: block; color: #1a2230; font-size: .6562rem; line-height: 1.4;
                  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    #printView h1 { font-size: 18px; margin: 0 0 4px; }
-    #printView h2 { font-size: 12px; margin: 12px 0 4px; color: #5f6b7a; }
+    #printView h1 { font-size: 1.125rem; margin: 0 0 4px; }
+    #printView h2 { font-size: .75rem; letter-spacing: .027em; margin: 12px 0 4px; color: #5f6b7a; }
     #printView p, #printView ul { margin: 0 0 4px; }
     #printView ul { padding-left: 16px; }
     #printView table { width: 100%; border-collapse: collapse; border: 0; overflow: visible; background: #fff; }
-    #printView thead th { position: static; background: #17325e; color: #fff; font-size: 9px; padding: 4px 3px; }
-    #printView td { padding: 3px; border-top: 1px solid #e3e8ef; font-size: 10px; }
+    #printView thead th { position: static; background: #17325e; color: #fff; font-size: .5625rem; padding: 4px 3px; }
+    #printView td { padding: 3px; border-top: 1px solid #e3e8ef; font-size: .625rem; }
     #printView td.school { white-space: nowrap; font-weight: 600; }
     #printView .num { text-align: right; }
     #printView .code { text-align: center; }
-    #printView .chip { min-width: 22px; padding: 1px 4px; font-size: 9.5px; }
+    #printView .chip { min-width: 22px; padding: 1px 4px; font-size: .5938rem; }
     #printView tr { break-inside: avoid; }
   }
-  .count { font-size: 12px; color: var(--ink-3); margin: 2px 0 8px; }
+  .count { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); margin: 2px 0 8px; }
 
   /* border-collapse and overflow:hidden both break sticky cells in Chrome, so
      the corners come from the header cells. Detail tables sit in the #detail
@@ -157,10 +160,12 @@
   /* top: 6px keeps a sliver of page between the browser chrome and the stuck
      header; the shadow paints that sliver in the page color so rows do not
      show through it. */
-  thead th { position: sticky; top: 6px; z-index: 3; background: #17325e; color: #fff; font-size: 12px;
+  thead th { position: sticky; top: 6px; z-index: 3; background: #17325e; color: #fff; font-size: .75rem; letter-spacing: .027em;
              box-shadow: 0 -6px 0 0 var(--surface);
              padding: 9px 8px; text-align: left;
-             cursor: pointer; user-select: none; white-space: nowrap; }
+             user-select: none; white-space: nowrap; }
+  thead th[data-key] { cursor: pointer; }
+  thead th[data-key]:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   /* The ranking table scrolls sideways inside .tableScroll at every width, so
      the page never scrolls sideways. That wrapper clips a top-sticky header,
      so a scroll handler translates each header cell down by how far the table
@@ -183,30 +188,30 @@
   thead th:last-child { border-top-right-radius: 9px; }
   /* only sortable headers (data-key) get a hover fill; detail-card headers have grey text */
   thead th[data-key]:hover { background: #1d3f78; }
-  thead th .dir { opacity: .9; font-size: 12px; margin-left: 3px; }
+  thead th .dir { opacity: .9; font-size: .75rem; letter-spacing: .027em; margin-left: 3px; }
   /* A numeric header puts its sort arrow before the label, so the label stays
      over the right-aligned numbers. */
   thead th.num .dir { margin: 0 3px 0 0; }
   thead th.num, td.num { text-align: right; }
   thead th.code, td.code { text-align: center; }
-  tbody td { padding: 7px 8px; border-top: 1px solid var(--line); font-size: 14px;
+  tbody td { padding: 7px 8px; border-top: 1px solid var(--line); font-size: 1rem;
              vertical-align: middle; }
   tbody tr:nth-child(even) { background: #fafbfd; }
   tbody tr:hover { background: #eef3fb; }
   .school { font-weight: 600; }
   .flags { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
-  .flag { padding: 1px 7px; border-radius: 6px; font-size: 12px; font-weight: 600;
+  .flag { padding: 1px 7px; border-radius: 6px; font-size: .75rem; letter-spacing: .027em; font-weight: 600;
           white-space: nowrap; border: 1px solid currentColor; }
   .flag.fail { background: #fdecea; color: #8a1c1c; }
   .flag.hcm { background: #fff4e0; color: #6b4200; }
-  tr.asideHead td { background: var(--surface); font-weight: 600; font-size: 14px; color: var(--ink);
+  tr.asideHead td { background: var(--surface); font-weight: 600; font-size: 1rem; color: var(--ink);
                     padding: 12px 8px; cursor: default; }
   tr.asideHead .sub { font-weight: 400; }
   .schoolcell { display: flex; align-items: center; gap: 9px; }
   .logo { width: 24px; height: 24px; object-fit: contain; flex: none; }
-  .sub { color: var(--ink-3); font-size: 12px; }
+  .sub { color: var(--ink-3); font-size: .75rem; letter-spacing: .027em; }
   .chip { display: inline-block; min-width: 30px; padding: 2px 6px; border-radius: 6px;
-          font-weight: 600; font-size: 12px; text-align: center; }
+          font-weight: 600; font-size: .75rem; letter-spacing: .027em; text-align: center; }
   .g-a { background: var(--chip-a-bg); color: var(--chip-a-ink); }
   .g-b { background: var(--chip-b-bg); color: var(--chip-b-ink); }
   .g-c { background: var(--chip-c-bg); color: var(--chip-c-ink); }
@@ -214,10 +219,18 @@
   .g-f { background: var(--chip-f-bg); color: var(--chip-f-ink); }
   .empty { color: var(--ink-3); }
   .tableScroll { overflow-x: auto; border-radius: 10px; }
+  .tableScroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .methodology { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-                 padding: 4px 16px; margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+                 padding: 4px 16px; margin-top: 18px; font-size: 1rem; color: var(--ink-2); }
   .methodology summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--ink); }
-  tbody tr { cursor: pointer; }
+  .methodology table.fixed { table-layout: fixed; }
+  .methodology th { white-space: normal; }
+  .methodology td { overflow-wrap: break-word; }
+  .methodology th.sortable { cursor: pointer; }
+  .methodology th.sortable:hover, .methodology th.sortable:focus-visible { background: #eef3fb; color: var(--ink); }
+  a.school { color: var(--ink); text-decoration: none; }
+  a.school:hover { text-decoration: underline; }
+  a.school:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
   /* Detail overlay (opens in-page; nothing leaves this file) */
   #detail { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--surface);
@@ -226,29 +239,29 @@
   body.noscroll { overflow: hidden; }
   .dwrap { max-width: 980px; margin: 0 auto; padding: 16px 18px 48px; }
   .hback { border: 1px solid var(--field-line); background: var(--card); border-radius: 8px;
-           padding: 7px 14px; font-size: 14px; cursor: pointer; margin-bottom: 12px; }
+           padding: 7px 14px; font-size: 1rem; cursor: pointer; margin-bottom: 12px; }
   .hero { border-radius: 14px; padding: 26px 30px; display: flex; align-items: center;
           gap: 28px; filter: drop-shadow(0 3px 10px rgba(16,24,40,.25)); flex-wrap: wrap; }
   .hero img { width: 120px; height: 120px; object-fit: contain; flex: none;
               filter: drop-shadow(0 2px 8px rgba(0,0,0,.2)); }
   .hero img.circle { background: #fff; border-radius: 50%; padding: 12px; }
-  .hero h2 { font-size: 32px; margin: 0; letter-spacing: -.02em; }
-  .hmascot { font-style: italic; font-size: 16px; margin-top: 2px; }
-  .hsub { font-size: 14px; margin-top: 8px; }
+  .hero h2 { font-size: 2rem; margin: 0; letter-spacing: -.01em; }
+  .hmascot { font-style: italic; font-size: 1rem; margin-top: 2px; }
+  .hsub { font-size: .875rem; margin-top: 8px; }
   .dcard { background: var(--card); border:1px solid transparent; border-radius: 14px; padding: 18px 20px; margin-top: 16px;
            box-shadow:0 0 0 1px var(--edge),0 1px 3px rgba(16,24,40,.06); }
-  .dcard h3 { font-size: 16px; margin: 0 0 12px; }
-  .dcard table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .dcard h3 { font-size: 1rem; margin: 0 0 12px; }
+  .dcard table { width: 100%; border-collapse: collapse; font-size: .75rem; letter-spacing: .027em; }
   /* Stacked per-season tables share fixed column widths so their columns line up */
   .dcard table.fixed { table-layout: fixed; }
   .dcard table.fixed td { overflow-wrap: break-word; }
-  .dcard th { text-align: left; font-size: 12px;
+  .dcard th { text-align: left; font-size: .75rem; letter-spacing: .027em;
               color: var(--ink-3); padding: 4px 6px;
               border-bottom: 1px solid var(--line); background: none; position: static; }
   .dcard td { padding: 5px 6px; border-bottom: 1px solid var(--line); }
   .dcard th.sortable { cursor: pointer; }
   .dcard th.sortable:hover, .dcard th.sortable:focus-visible { background: #eef3fb; color: var(--ink); }
-  .dcard th .dir { font-size: 11px; margin-left: 3px; }
+  .dcard th .dir { font-size: .75rem; letter-spacing: .027em; margin-left: 3px; }
   .dcard th.num .dir { margin: 0 3px 0 0; }
   .dcard tr:last-child td { border-bottom: none; }
   .dcard th.num, .dcard td.num { text-align: right; }
@@ -258,48 +271,59 @@
   .dtwo .dcard { margin-top: 0; }
   .gradeStrip { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
   .gsItem { text-align: center; }
-  .gsItem .chip { font-size: 16px; padding: 6px 15px; min-width: 52px; border-radius: 9px; }
-  .gsItem .lbl { font-size: 12px;
+  .gsItem .chip { font-size: 1rem; padding: 6px 15px; min-width: 52px; border-radius: 9px; }
+  .gsItem .lbl { font-size: .75rem; letter-spacing: .027em;
                  color: var(--ink-3); margin-top: 7px; }
-  .gsItem .sub2 { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .gsItem .sub2 { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); margin-top: 2px; }
   .bars { position: relative; display: flex; align-items: flex-end; gap: 8px;
-          padding-left: 36px; }
+          padding-left: 40px; }
   .bars .bar { flex: 1; display: flex; flex-direction: column; height: 134px;
                justify-content: flex-end; align-items: center; }
-  .bars .rec { font-size: 12px; color: var(--ink-2); margin-bottom: 2px;
+  .bars .rec { font-size: .75rem; letter-spacing: .027em; color: var(--ink-2); margin-bottom: 2px;
                white-space: nowrap; }
   .bars .fill { width: 100%; border-radius: 4px 4px 0 0; }
-  .bars .yr { font-size: 12px; color: var(--ink-3); margin-top: 4px; height: 14px; }
+  .bars .yr { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); margin-top: 4px; height: 14px; }
   /* 0/50/100% win-percentage gridlines; bar plot area is exactly 100px tall */
-  .bars .gl { position: absolute; left: 36px; right: 0; border-top: 1px dashed var(--line); }
+  .bars .gl { position: absolute; left: 40px; right: 0; border-top: 1px dashed var(--line); }
   .bars .gl.mid { border-top-style: solid; border-color: #cdd5e0; }
-  .bars .gt { position: absolute; left: 0; width: 28px; text-align: right;
-              font-size: 12px; color: var(--ink-3); transform: translateY(50%); }
+  .bars .gt { position: absolute; left: 0; width: 34px; text-align: right;
+              font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); transform: translateY(50%); }
   .statRow { display: flex; gap: 30px; flex-wrap: wrap; }
-  .stat .v { font-size: 20px; font-weight: 600; }
-  .stat .lbl { font-size: 12px;
+  .stat .v { font-size: 1.25rem; font-weight: 600; }
+  .stat .lbl { font-size: .75rem; letter-spacing: .027em;
                color: var(--ink-3); margin-top: 2px; }
-  .note { font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+  .note { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); margin-top: 10px; }
 
-  .pin { cursor: pointer; color: var(--ink-3); font-size: 16px; width: 26px; }
-  .pin.on { color: #d99000; }
+  td.pinCell { width: 40px; padding-top: 2px; padding-bottom: 2px; }
+  button.pin { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0;
+               border-radius: 8px; background: transparent; color: var(--ink-3); cursor: pointer; }
+  button.pin svg { width: 18px; height: 18px; }
+  button.pin:hover { color: var(--ink); }
+  button.pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+  button.pin.on { color: #8a5a00; }
+  button.pin.on svg { fill: currentColor; }
   #compareBar { display: none; align-items: center; gap: 8px; flex-wrap: wrap;
                 background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-                padding: 8px 12px; margin-bottom: 8px; font-size: 14px; }
+                padding: 8px 12px; margin-bottom: 8px; font-size: 1rem; }
   #compareBar.show { display: flex; }
   .cchip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
            border-radius: 16px; padding: 3px 10px; }
   .cchip img { width: 18px; height: 18px; object-fit: contain; }
-  .cchip b { cursor: pointer; color: var(--ink-3); }
+  .cchip button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0;
+                  border-radius: 50%; background: transparent; color: var(--ink-3); cursor: pointer; }
+  .cchip button svg { width: 16px; height: 16px; }
+  .cchip button:hover { color: var(--ink); }
   #compareBtn { border: 0; background: var(--accent); color: #fff; border-radius: 8px;
-                padding: 6px 14px; font-size: 14px; cursor: pointer; }
+                padding: 6px 14px; font-size: 1rem; cursor: pointer; }
   #compareBtn:disabled { background: var(--ink-3); cursor: default; }
   #clearPins { border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
-               border-radius: 8px; padding: 5px 12px; font-size: 14px; cursor: pointer; }
+               border-radius: 8px; padding: 5px 12px; font-size: 1rem; cursor: pointer; }
   #clearPins:hover { border-color: var(--accent); color: var(--accent); }
   .cmp th { background: #17325e; }
   .cmp th .cmphead { display: flex; flex-direction: column; align-items: center; gap: 6px;
-                     padding: 10px 6px; border-radius: 10px; cursor: pointer; min-width: 130px; }
+                     padding: 10px 6px; border-radius: 10px; min-width: 130px; text-decoration: none; }
+  .cmp th a.cmphead:hover span { text-decoration: underline; }
+  .cmp th a.cmphead:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   .cmp th .cmphead img { width: 44px; height: 44px; object-fit: contain; }
   .cmp td:first-child, .cmp th:first-child { text-align: left; font-weight: 600;
                                              white-space: nowrap; }
@@ -310,45 +334,47 @@
   .cmp td.best .sub { color: #1d5c33; font-weight: 600; }
 
   #tip { position: fixed; z-index: 50; max-width: 320px; background: #1a2230; color: #f2f5f9;
-         font-size: 12px; line-height: 1.45; text-transform: none; letter-spacing: normal;
+         font-size: .75rem; line-height: 1.45; text-transform: none; letter-spacing: .027em;
          white-space: pre-line;
          padding: 9px 11px; border-radius: 8px; box-shadow: 0 4px 14px rgba(16,24,40,.35);
          pointer-events: none; display: none; }
 
-  @media (max-width: 1180px) { .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) { .controlsWrap { grid-template-columns: 1fr; } .priorities { position: static; } }
+  @media (max-width: 900px) { .controlsWrap { grid-template-columns: 1fr; } .control.priorities { position: relative; top: 0; } }
   /* Phones: keep the school in view while the stats swipe underneath it */
   @media (max-width: 720px) {
     header { padding: 16px 14px; }
-    header h1 { font-size: 20px; }
+    header h1 { font-size: 1.25rem; }
     .wrap { padding: 10px 8px 40px; }
     .controlsWrap, .controls { grid-template-columns: 1fr; }
-    .priorities { position: static; }
+    .control.priorities { position: relative; top: 0; }
     .filterBar { flex-wrap: wrap; }
     /* The frozen School cell is capped, so its flags wrap inside it instead
-       of painting over the columns that slide under it. */
-    .tableScroll td:nth-child(3) { max-width: 150px; }
-    .tableScroll .schoolcell > div { min-width: 0; }
-    .tableScroll .flag { white-space: normal; }
+       of painting over the columns that slide under it. The 42vw cap keeps
+       room for the stats at 200% text. */
+    .tableScroll td:nth-child(3) { max-width: min(10.5rem, 42vw); }
+    .tableScroll .schoolcell { gap: 6px; }
+    .tableScroll .schoolcell > div { min-width: 0; overflow-wrap: break-word; }
+    .tableScroll .flag { white-space: normal; min-width: 0; }
     .hero { padding: 18px; gap: 16px; }
     .hero img { width: 80px; height: 80px; }
     .hero img.circle { padding: 8px; }
-    .hero h2 { font-size: 24px; }
+    .hero h2 { font-size: 1.5rem; }
     .dwrap { padding: 10px 8px 40px; }
     .dcard { padding: 14px 12px; }
     .gradeStrip { gap: 20px; }
     .bars { gap: 4px; }
-    .bars .rec { font-size: 12px; }
+    .bars .rec { font-size: .75rem; letter-spacing: .027em; }
     #detail .dcard { overflow-x: auto; }
     /* Detail table headers wrap on phones; a nowrap header wider than its
        fixed column ran into the next one (2026-11-09). */
-    #detail thead th { white-space: normal; letter-spacing: 0; font-size: 11px; padding: 7px 4px; }
+    #detail thead th { white-space: normal; letter-spacing: .027em; font-size: .75rem; padding: 7px 4px; }
   }
   /* Phones: every button and select is at least 44px in each dimension; desktop keeps 32px. */
   @media (max-width: 600px) {
     button, select, header .hbtn, .filterBar .btnLink, #savePdf, #resetAll, #signOut, #geoBtn,
     #compareBtn, #clearPins { min-height: 44px; min-width: 44px; }
     .control h2 .info { width: 44px; height: 44px; }
+    #homeZip { min-height: 44px; }
   }
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -363,7 +389,7 @@
 <header>
   <div>
     <h1>D3 Women's Basketball: School Report Cards</h1>
-    <p>411 programs · window 2018-2027 · recency-weighted · set your priorities to rank the schools</p>
+    <p>411 programs. The Reg. season and Tournament grades cover 2017-18 to 2026-27. Newer seasons count more.</p>
   </div>
   <a class="hbtn" href="contact.html">Contact</a>
 </header>
@@ -378,7 +404,7 @@
   </div>
   <div class="wactions"><button type="button" id="welcomeGo">Continue to the report cards</button></div>
 </dialog>
-<div class="wrap">
+<main class="wrap">
 
 <div class="filterBar">
   <span id="account"></span><button type="button" id="signOut">Sign out</button><button type="button" id="savePdf">Save top 20 as PDF</button>
@@ -443,13 +469,13 @@
   <section data-topic="find" class="control mid">
     <h2><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>Find a school</h2>
     <h3>Name, conference, or mascot</h3>
-    <input aria-label="Name, conference, or mascot" type="search" id="search" placeholder="School, conference, or mascot…">
+    <input aria-label="Name, conference, or mascot" type="search" id="search" placeholder="Search schools">
     <h3>State</h3>
     <select aria-label="State" id="state"><option value="">Any state</option></select>
     <h3>Distance from home</h3>
     <div class="homeRow">
       <input aria-label="Distance from home" type="text" id="homeZip" inputmode="numeric" maxlength="5" placeholder="Home ZIP">
-      <button type="button" id="geoBtn" title="Use my location">&#128205;</button>
+      <button type="button" id="geoBtn" title="Use my location" aria-label="Use my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></button>
     </div>
     <div id="homeStatus"></div>
     <h3>Min miles from home</h3>
@@ -542,10 +568,10 @@
 
 <div id="compareBar"></div>
 <div class="count" id="count"></div>
-<div class="tableScroll">
+<div class="tableScroll" tabindex="0" role="region" aria-label="Rankings">
 <table>
   <thead><tr>
-    <th class="code" data-tip="Pin up to three schools, then compare them side by side.">&#9734;</th>
+    <th class="code" tabindex="0" data-tip="Star up to three schools, then compare them side by side." aria-label="Compare">&#9734;</th>
     <th data-key="score" data-tip="Rank under your current priorities and filters.">#</th>
     <th data-key="team" data-tip="Program, conference, and campus location.">School</th>
     <th class="code" data-key="score" data-tip="Your nine priority weights applied to the component scores.
@@ -775,9 +801,9 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
     </tbody>
   </table>
 </details>
-</div>
+</main>
 
-<div id="detail"></div>
+<div id="detail" role="region" aria-label="School profile"></div>
 <div id="printView"></div>
 
 <script type="module">
@@ -982,7 +1008,7 @@ const tip = document.createElement("div");
 tip.id = "tip";
 document.body.appendChild(tip);
 document.querySelectorAll("thead th[data-tip]").forEach(th => {
-  th.addEventListener("mouseenter", () => {
+  const show = () => {
     tip.textContent = th.dataset.tip;
     tip.style.display = "block";
     const r = th.getBoundingClientRect();
@@ -994,8 +1020,12 @@ document.querySelectorAll("thead th[data-tip]").forEach(th => {
     const h = tip.offsetHeight;
     const below = r.bottom + 6 + h <= window.innerHeight - 8;
     tip.style.top = Math.max(8, below ? r.bottom + 6 : r.top - 6 - h) + "px";
-  });
-  th.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  };
+  const hide = () => { tip.style.display = "none"; };
+  th.addEventListener("mouseenter", show);
+  th.addEventListener("focus", show);
+  th.addEventListener("mouseleave", hide);
+  th.addEventListener("blur", hide);
 });
 
 // Frozen columns and the following header for the ranking table (see the
@@ -1020,17 +1050,19 @@ window.addEventListener("scroll", followHeader, { passive: true });
 window.addEventListener("resize", followHeader);
 sizeFrozen();
 
-document.querySelectorAll("thead th").forEach(th => {
-  th.addEventListener("click", () => {
+document.querySelectorAll("thead th[data-key]").forEach(th => {
+  th.tabIndex = 0;
+  const go = () => {
     const key = th.dataset.key;
-    if (!key) return;
     if (sort.key === key) {
       sort.dir = sort.dir === "asc" ? "desc" : "asc";
     } else {
       sort = { key, dir: STRING_KEYS.has(key) ? "asc" : "desc" };
     }
     recompute();
-  });
+  };
+  th.addEventListener("click", go);
+  th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
 
 function recompute() {
@@ -1077,7 +1109,7 @@ function recompute() {
   const zipTyped = $("homeZip").value.trim();
   $("homeStatus").textContent = home ? "straight-line miles from " + home.label
     : /^\d{5}$/.test(zipTyped) ? "ZIP not recognized. Try another."
-    : "Type a ZIP code or tap 📍 to use the distance filter.";
+    : "Type a ZIP code or use the location button to set the distance filter.";
   try { localStorage.setItem("d3home", JSON.stringify({ zip: zipTyped, geo: geoHome })); } catch (e) {}
   for (const t of DATA) {
     t._mi = home && t.lat != null ? Math.round(milesBetween(home.pt, [t.lat, t.lon])) : null;
@@ -1160,9 +1192,9 @@ function flags(t) {
 function rowHtml(t, rank, overall) {
   return `
     <tr data-slug="${t._slug}">
-      <td class="code pin ${pinned.has(t._slug) ? "on" : ""}" data-pin="${t._slug}" title="Pin to compare">${pinned.has(t._slug) ? "★" : "☆"}</td>
+      <td class="code pinCell"><button type="button" class="pin${pinned.has(t._slug) ? " on" : ""}" data-pin="${t._slug}" aria-pressed="${pinned.has(t._slug)}" aria-label="Compare ${t.team}" title="Add to compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></button></td>
       <td>${rank}</td>
-      <td><div class="schoolcell">${t.logo ? '<img class="logo" src="' + t.logo + '" alt="">' : '<span class="logo"></span>'}<div><span class="school"${t.mascot ? ' title="' + t.mascot + '"' : ""}>${t.team}</span>${flags(t)}
+      <td><div class="schoolcell">${t.logo ? '<img class="logo" src="' + t.logo + '" alt="">' : '<span class="logo"></span>'}<div><a class="school" href="#${t._slug}"${t.mascot ? ' title="' + t.mascot + '"' : ""}>${t.team}</a>${flags(t)}
         <div class="sub">${t.conf}${t.city ? " · " + t.city + ", " + t.state : ""}${t._mi != null ? " · " + fmt(t._mi) + " mi" : ""}</div></div></div></td>
       <td class="code">${overall}</td>
       <td class="code" title="${sig(t.comps.reg)} · ${ordinal(t.pcts.reg)} pct">${chip(t.grades.reg)}</td>
@@ -1214,12 +1246,12 @@ function renderCompareBar() {
   const chips = [...pinned].map(s => {
     const t = bySlug[s];
     return `<span class="cchip">${t.logo ? `<img src="${t.logo}" alt="">` : ""}${t.team}
-      <b data-unpin="${s}" title="Remove">✕</b></span>`;
+      <button type="button" data-unpin="${s}" title="Remove" aria-label="Remove ${t.team}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`;
   }).join("");
   bar.innerHTML = `<span>Compare:</span>${chips}
     <button id="compareBtn" ${pinned.size < 2 ? "disabled" : ""}>Compare ${pinned.size} schools</button>
     <button id="clearPins" type="button">Clear all</button>
-    ${pinned.size < 3 ? '<span style="color:var(--ink-3)">pin up to 3 with the ☆ column</span>' : ""}`;
+    ${pinned.size < 3 ? '<span style="color:var(--ink-3)">Add up to 3 with the star column</span>' : ""}`;
   bar.querySelectorAll("[data-unpin]").forEach(el =>
     el.addEventListener("click", () => togglePin(el.dataset.unpin)));
   $("clearPins").addEventListener("click", () => {
@@ -1444,7 +1476,7 @@ function tournamentCard(t) {
   if (!runs.length) return `<div class="dcard"><h3>NCAA Tournament history</h3>
     <p class="note">No NCAA Tournament appearances on record (1982-present).</p></div>`;
   const rows = runs.map(([y, rnd, w, champ]) => `<tr>
-    <td>${y}</td><td>${champ ? "🏆 National Champion" : "Reached " + rnd}</td>
+    <td>${y}</td><td>${champ ? "<strong>National Champion</strong>" : "Reached " + rnd}</td>
     <td class="num">${w}</td></tr>`).join("");
   return `<div class="dcard"><h3>NCAA Tournament history: ${runs.length} appearance${runs.length > 1 ? "s" : ""}</h3>
     <table><thead><tr><th>Year</th><th>Result</th><th class="num">Wins</th></tr></thead>
@@ -1495,7 +1527,7 @@ function rosterMovesCard(t) {
     const rows = evts.map(([p, cls, min, dest, lvl]) => `<tr><td>${p}</td><td class="code">${cls}</td>
       <td class="num">${min ?? ""}</td><td>${dest ? dest + (lvl ? " (" + lvl + ")" : "") : ""}</td></tr>`).join("");
     return `<h3 style="margin-top:10px">Left early, ${label}</h3>
-      <table class="fixed">${cols(34, 14, 12, 40)}<thead><tr><th>Player</th><th class="code">Class</th><th class="num">Min</th><th>Destination</th></tr></thead>
+      <table class="fixed">${cols(32, 14, 14, 40)}<thead><tr><th>Player</th><th class="code">Class</th><th class="num">Min</th><th>Destination</th></tr></thead>
       <tbody>${rows}</tbody></table>`;
   }).join("");
   const tin = bySeason(d.transfersIn, 3).map(([ssn, rows]) => `<h3 style="margin-top:14px">Transfers in, ${ssn}</h3>
@@ -1581,7 +1613,7 @@ function campusCard(t) {
     <table class="fixed">${cols(60, 40)}<thead><tr><th>Family income</th><th class="num">Net price</th></tr></thead>
     <tbody>${INCOME_LABELS.map((l, i) => `<tr><td>${l}</td><td class="num">${money(t.netBands[i])}</td></tr>`).join("")}</tbody></table>` : "";
   const cities = t.detail.cities.length ? `<h3 style="margin-top:14px">Nearest city by size</h3>
-    <table class="fixed">${cols(25, 40, 20, 15)}<thead><tr><th>City size</th><th>City</th><th class="num">People</th><th class="num">Miles</th></tr></thead>
+    <table class="fixed">${cols(30, 30, 27, 13)}<thead><tr><th>City size</th><th>City</th><th class="num">People</th><th class="num">Miles</th></tr></thead>
     <tbody>${t.detail.cities.map(([c, pop, mi], i) => `<tr><td>${CITY_LABELS[i]}</td><td>${c}</td>
       <td class="num">${fmt(pop)}</td><td class="num">${mi}</td></tr>`).join("")}</tbody></table>
     <p class="note">Straight-line miles to the closest U.S. city of each size. Cities in Canada are not counted.</p>` : "";
@@ -1709,10 +1741,10 @@ function renderCompare(ts) {
     return `<tr><td>${label}</td>${ts.map((t, i) =>
       `<td${bestIdx === i ? ' class="best"' : ""}>${cell(t)}</td>`).join("")}</tr>`;
   }).join("");
-  const heads = ts.map(t => `<th><div class="cmphead" style="background:${t.bg};color:${t.tc}"
-      onclick="location.hash='${t._slug}'" title="Open full profile">
+  const heads = ts.map(t => `<th><a class="cmphead" href="#${t._slug}" style="background:${t.bg};color:${t.tc}"
+      title="Open full profile">
       ${t.logo ? `<img src="${t.logo}" alt="" ${t.circle ? 'style="background:#fff;border-radius:50%;padding:4px"' : ""}>` : ""}
-      <span>${t.team}</span></div></th>`).join("");
+      <span>${t.team}</span></a></th>`).join("");
   $("detail").innerHTML = `<div class="dwrap">
     <button class="hback" onclick="location.hash=''">← Back to rankings</button>
     <div class="dcard"><h3>Side by side</h3>
@@ -1736,8 +1768,8 @@ function cellKey(td) {
   const n = t.replace(/[,$%]/g, "").match(/^[+-]?\d+(\.\d+)?/);
   return n ? parseFloat(n[0]) : t.toLowerCase();
 }
-function makeSortable(root) {
-  root.querySelectorAll(".dcard table").forEach(tbl => {
+function makeSortable(root, sel = ".dcard table") {
+  root.querySelectorAll(sel).forEach(tbl => {
     const heads = [...tbl.querySelectorAll("thead th")];
     const body = tbl.tBodies[0];
     if (!body || body.rows.length < 2 || [...body.rows].some(r => r.cells.length !== heads.length)) return;
@@ -1802,6 +1834,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && $("detail").classList.contains("open")) location.hash = "";
 });
 window.addEventListener("hashchange", syncDetail);
+makeSortable(document, ".methodology table");
 syncDetail();
 </script>
 </body>
