@@ -734,8 +734,8 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
   we leave their enrollment change blank. Some campuses report their endowment through a parent
   university and show none.</p>
   <p data-topic="finances"><strong>Federal oversight:</strong> the profile also shows two Department of Education
-  measures that the grade does not use. The financial responsibility composite score runs from
-  -1.0 to 3.0. A score of 1.5 or higher passes, 1.0 to 1.4 passes with extra oversight, and below
+  measures that the grade does not use. The financial responsibility composite score is on a
+  -1.0 to 3.0 scale. A score of 1.5 or higher passes, 1.0 to 1.4 passes with extra oversight, and below
   1.0 fails. Only private schools get one, so it would grade only part of the field.</p>
   <p data-topic="finances">Every school with a failing score or a cash-monitoring listing shows a label beside its name.
   The Federal oversight checkboxes move those schools below the table instead of hiding them, and
@@ -754,7 +754,7 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
   IPEDS directory. A school awards a master's in a field when it awarded at least one master's degree
   in it in July 2022 to June 2024. IPEDS has no field for combined bachelor's and master's (4+1)
   programs, so check the school's catalog for those.</p>
-  <p data-topic="school"><strong>Women's colleges:</strong> the label follows the Women's College
+  <p data-topic="school"><strong>Women's colleges:</strong> the label comes from the Women's College
   Coalition member list, with two exceptions. William Smith counts as a women's college: it is the
   women's college paired with Hobart, with one shared campus and one federal record. Mississippi
   University for Women (MUW) is a member but counts as coed. It began admitting men in 1982.</p>
@@ -1651,7 +1651,7 @@ function financesCard(t) {
     : "<p>Not on the list as of June 1, 2026.</p>";
   return `<div class="dcard"><h3>School finances</h3>${stats}
     <h3 style="margin-top:14px">Financial responsibility composite score</h3>${comp}
-    <p class="note">U.S. Department of Education. The score runs from -1.0 to 3.0. A score of 1.5 or higher passes, and 1.0 to 1.4 passes with extra oversight. Below 1.0 fails.</p>
+    <p class="note">U.S. Department of Education. The score is on a -1.0 to 3.0 scale. A score of 1.5 or higher passes, and 1.0 to 1.4 passes with extra oversight. Below 1.0 fails.</p>
     <h3 style="margin-top:14px">Heightened Cash Monitoring</h3>${hcm}
     <p class="note">U.S. Department of Education list of schools under extra oversight of their federal student aid money.
     Check both on <a href="https://studentaid.gov/data-center/school/composite-scores" target="_blank" rel="noopener">composite scores</a>
