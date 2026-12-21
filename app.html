@@ -798,7 +798,7 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
       <tr data-topic="finances"><td>Undergrad enrollment change</td><td><a href="https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx" target="_blank" rel="noopener">IPEDS</a> Fall Enrollment</td><td>Fall 2013 and fall 2023</td></tr>
       <tr data-topic="finances"><td>Endowment per student</td><td><a href="https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx" target="_blank" rel="noopener">IPEDS</a> Finance, divided by fall enrollment</td><td>Fiscal year 2023</td></tr>
       <tr data-topic="finances"><td>Financial responsibility composite score</td><td><a href="https://studentaid.gov/data-center/school/composite-scores" target="_blank" rel="noopener">Federal Student Aid</a>, U.S. Department of Education</td><td>Newest fiscal year listed, 2021 to 2023</td></tr>
-      <tr data-topic="finances"><td>Heightened Cash Monitoring</td><td><a href="https://studentaid.gov/data-center/school/hcm" target="_blank" rel="noopener">Federal Student Aid</a>, U.S. Department of Education</td><td>June 1, 2026</td></tr>
+      <tr data-topic="finances"><td>Heightened Cash Monitoring</td><td><a href="https://studentaid.gov/data-center/school/hcm" target="_blank" rel="noopener">Federal Student Aid</a>, U.S. Department of Education</td><td>September 1, 2026</td></tr>
       <tr data-topic="athletics"><td>Directors' Cup</td><td><a href="https://nacda.com/sports/2018/7/17/directorscup-nacda-directorscup-previous-standings-html.aspx" target="_blank" rel="noopener">NACDA</a> final Division III standings</td><td>2014-15 to 2025-26</td></tr>
       <tr><td>Season records</td><td><a href="https://stats.ncaa.org/" target="_blank" rel="noopener">stats.ncaa.org</a>, plus game results for the current season</td><td>1928-29 to 2026-27</td></tr>
       <tr data-topic="athletics"><td>NCAA Tournament history</td><td>NCAA Division III tournament results</td><td>1982 to present</td></tr>
@@ -1194,7 +1194,7 @@ function recompute() {
 function flags(t) {
   const h = t.health, out = [];
   if (h.band === "Fail") out.push(`<span class="flag fail" title="Federal composite score ${h.score.toFixed(1)}, fiscal year ${h.fy}. Below 1.0 fails.">Failing composite score</span>`);
-  if (h.hcm) out.push(`<span class="flag hcm" title="Heightened Cash Monitoring ${h.hcm}, June 1, 2026.\nReason: ${h.hcmReason}.">Cash monitoring</span>`);
+  if (h.hcm) out.push(`<span class="flag hcm" title="Heightened Cash Monitoring ${h.hcm}, September 1, 2026.\nReason: ${h.hcmReason}.">Cash monitoring</span>`);
   return out.length ? `<div class="flags">${out.join("")}</div>` : "";
 }
 
@@ -1654,8 +1654,8 @@ function financesCard(t) {
     ? `<p><strong>${h.score.toFixed(1)}</strong>, ${h.band.toLowerCase()}, fiscal year ${h.fy}.</p>`
     : `<p>${t.control && t.control.startsWith("Public") ? "Public schools get no score." : "Not listed in the 2021 to 2023 files."}</p>`;
   const hcm = h.hcm
-    ? `<p>On the list as of June 1, 2026: ${h.hcm}. Reason: ${h.hcmReason}.</p>`
-    : "<p>Not on the list as of June 1, 2026.</p>";
+    ? `<p>On the list as of September 1, 2026: ${h.hcm}. Reason: ${h.hcmReason}.</p>`
+    : "<p>Not on the list as of September 1, 2026.</p>";
   return `<div class="dcard"><h3>School finances</h3>${stats}
     <h3 style="margin-top:14px">Financial responsibility composite score</h3>${comp}
     <p class="note">U.S. Department of Education. The score is on a -1.0 to 3.0 scale. A score of 1.5 or higher passes, and 1.0 to 1.4 passes with extra oversight. Below 1.0 fails.</p>
