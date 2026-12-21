@@ -624,11 +624,13 @@ Selectivity from the acceptance rate, 40%.
 Graded by distance from the D3 average. Source: IPEDS 2023.">Acad.</th>
     <th class="code" data-key="dev" data-tip="Growth of returning players in:
 • Production rate: points + rebounds + assists per 30 minutes, for 100+ minutes in both seasons.
-• Role: minutes played.
+• Role: share of the team's minutes.
 
 Each is compared with the typical D3 player at the same starting level and class. Keeping an elite rate counts as development, and routine first-year-to-sophomore gains don't inflate the grade.
 
-Minutes-weighted across every offseason from 2023-24 to 2025-26. Graded by distance from the D3 average.">Develop.</th>
+Minutes-weighted across every offseason from 2023-24 to 2026-27. A season in progress counts in proportion to the share of its scheduled games played so far.
+
+Graded by distance from the D3 average.">Develop.</th>
     <th class="code" data-key="ath" data-tip="Strength of the whole athletic department, every sport.
 Average Learfield Directors' Cup points per season, 2014-15 to 2025-26 (10 seasons).
 A season with no points counts as zero.
@@ -714,12 +716,12 @@ Blank for merged campuses that report as one school.">Undergrads since 2013</th>
   from the Integrated Postsecondary Education Data System (IPEDS), a U.S. Department of Education
   survey.</p>
   <p><strong>Player development:</strong> returning players' year-over-year growth in production
-  rate (pts+reb+ast per 30 min) and role (minutes). Each is measured against the typical D3
+  rate (pts+reb+ast per 30 min) and role (share of the team's minutes). Each is measured against the typical D3
   progression for a player at the same starting level and class, which removes regression to
   the mean.</p>
   <p>Keeping an elite rate counts as development. A routine bounce from a low base earns no
-  credit. The grade weights players by minutes, across every offseason from 2023-24 to 2025-26. A season counts once it is
-  finished.</p>
+  credit. The grade weights players by minutes, across every offseason from 2023-24 to 2026-27. A season in progress counts
+  in proportion to the share of its scheduled games played so far.</p>
   <p data-topic="athletics"><strong>Athletic dept.:</strong> average Learfield Directors' Cup points per season across
   10 seasons, 2014-15 to 2025-26. The National Association of Collegiate Directors of Athletics
   (NACDA) publishes the standings and published none for 2019-20 or 2020-21. The Cup scores a
@@ -1557,23 +1559,23 @@ function devCard(t) {
   const seasons = Object.entries(t.detail.dev);
   if (!seasons.length) return "";
   const fmtD = (a, b, unit) => a == null || b == null ? ""
-    : `${a} to ${b} <span style="color:${b - a >= 0 ? "#1e7d3c" : "#b34e18"}">(${b - a >= 0 ? "+" : ""}${unit === 1 ? (b - a).toFixed(1) : Math.round(b - a)})</span>`;
+    : `${a}${unit} to ${b}${unit} <span style="color:${b - a >= 0 ? "#1e7d3c" : "#b34e18"}">(${b - a >= 0 ? "+" : ""}${(b - a).toFixed(1)})</span>`;
   const vsTyp = (rb, exp) => rb == null || exp == null ? ""
     : `<b style="color:${rb - exp >= 0 ? "#1e7d3c" : "#b34e18"}">${rb - exp >= 0 ? "+" : ""}${(rb - exp).toFixed(1)}</b>`;
   const tables = seasons.map(([label, rows], i) => `<h3${i ? ' style="margin-top:14px"' : ""}>Player development: returning players, ${label}</h3>
     <table class="fixed">${cols(26, 12, 22, 22, 18)}<thead><tr><th>Player</th><th class="code">Class</th>
-      <th class="num">Minutes</th><th class="num">Prod / 30 min</th>
+      <th class="num">Share of team MIN</th><th class="num">Prod / 30 min</th>
       <th class="num" title="Year-over-year rate change compared with the average D3 player who started at the same production level and class. This is the fair comparison once regression to the mean is removed.">vs typical</th></tr></thead>
     <tbody>${rows.map(([p, cls, ma, mb, ra, rb, exp]) => `<tr><td>${p}</td><td class="code">${cls}</td>
-      <td class="num"${ma == null || mb == null ? "" : ` data-sort="${mb - ma}"`}>${fmtD(ma, mb, 0)}</td>
-      <td class="num"${ra == null || rb == null ? "" : ` data-sort="${rb - ra}"`}>${fmtD(ra, rb, 1)}</td>
+      <td class="num"${ma == null || mb == null ? "" : ` data-sort="${mb - ma}"`}>${fmtD(ma, mb, "%")}</td>
+      <td class="num"${ra == null || rb == null ? "" : ` data-sort="${rb - ra}"`}>${fmtD(ra, rb, "")}</td>
       <td class="num">${vsTyp(rb, exp)}</td></tr>`).join("")}</tbody></table>`).join("");
   return `<div class="dcard">${tables}
     <div class="note">Production = points + rebounds + assists per 30 minutes (rates shown for 100+ minute
     seasons). "vs typical" measures each returner against the average D3 progression from the same starting
     rate and class. A star who keeps an elite rate scores positive. A routine bounce from a low base earns no credit.
     The Development grade weights these residuals by minutes, plus minutes growth beyond the typical
-    progression, across every offseason from 2023-24 to 2025-26.</div></div>`;
+    progression, across every offseason from 2023-24 to 2026-27.</div></div>`;
 }
 
 function coachCard(t) {
