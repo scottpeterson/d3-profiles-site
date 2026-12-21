@@ -34,7 +34,7 @@
            display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   header h1 { margin: 0 0 4px; font-size: 1.5rem; }
   header p { margin: 0; opacity: .85; font-size: .875rem; }
-  header .hbtn { flex: none; color: #fff; border: 1px solid rgba(255, 255, 255, .75); border-radius: 8px;
+  header .hbtn { flex: none; color: #fff; border: 1px solid rgba(255, 255, 255, .75); border-radius: 8px; corner-shape: squircle;
                  min-height: 36px; padding: 6px 14px; font-size: 1rem; font-weight: 600; text-decoration: none;
                  display: inline-flex; align-items: center; white-space: nowrap; }
   header .hbtn:hover { background: rgba(255, 255, 255, .14); }
@@ -49,13 +49,13 @@
                   align-items: start; margin: 0 0 16px; }
   .control.priorities { position: sticky; top: 12px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 12px; }
-  .control { background: var(--card); border:1px solid transparent; border-radius: 10px;
+  .control { background: var(--card); border:1px solid transparent; border-radius: 10px; corner-shape: squircle;
              padding: 14px 16px 16px; box-shadow:0 0 0 1px var(--edge),0 1px 3px rgba(16,24,40,.06); }
   .control h2 { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 600;
                 color: var(--ink); }
   /* The gold trophy beside a national title, in the colors of the trophy emoji it replaces. */
   .trophy { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 4px; }
-  .cicon { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+  .cicon { flex: none; width: 32px; height: 32px; border-radius: 8px; corner-shape: squircle; display: grid; place-items: center;
            background: #e8effc; color: #1a4fb4; }
   /* One vertical rhythm for everything inside a card: 8px between items, 16px above a
      subhead, 6px between a subhead and its control. */
@@ -79,31 +79,31 @@
   .rangeRow { display: flex; align-items: center; gap: 8px; font-size: .75rem; letter-spacing: .027em; color: var(--ink-2); }
   .rangeRow input[type=range] { width: 140px; accent-color: var(--accent); }
   .control input[type=range] { background: transparent; }
-  #search { padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px; font-size: 1rem;
+  #search { padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px; corner-shape: squircle; font-size: 1rem;
             width: 100%; box-sizing: border-box; }
-  .control select { padding: 6px 40px 6px 8px; border: 1px solid var(--field-line); border-radius: 7px; font-size: 1rem;
+  .control select { padding: 6px 40px 6px 8px; border: 1px solid var(--field-line); border-radius: 7px; corner-shape: squircle; font-size: 1rem;
            width: 100%; box-sizing: border-box; background-color: var(--card); color: var(--ink);
            -webkit-appearance:none;appearance:none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234a5568' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
            background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px; }
   .homeRow { display: flex; gap: 6px; }
-  #homeZip { min-height: 32px; padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px;
+  #homeZip { min-height: 32px; padding: 6px 10px; border: 1px solid var(--field-line); border-radius: 7px; corner-shape: squircle;
              font-size: 1rem; width: 8rem; }
-  #geoBtn { border: 1px solid var(--field-line); background: var(--card); color: var(--ink-2); border-radius: 7px;
+  #geoBtn { border: 1px solid var(--field-line); background: var(--card); color: var(--ink-2); border-radius: 7px; corner-shape: squircle;
             min-width: 32px; min-height: 32px; padding: 0 8px; cursor: pointer; display: grid; place-items: center; }
   #geoBtn svg { width: 18px; height: 18px; }
   #geoBtn:hover { border-color: var(--accent); }
   #homeStatus { font-size: .875rem; color: var(--ink-3); }
-  #resetAll { border: 1px solid #b3261e; border-radius: 8px; min-height: 32px;
+  #resetAll { border: 1px solid #b3261e; border-radius: 8px; corner-shape: squircle; min-height: 32px;
               background: #b3261e; color: #fff; font-size: 1rem; font-weight: 600;
               padding: 8px 12px; cursor: pointer; }
   #resetAll:hover { background: #8f1e18; }
   #account { font-size: .875rem; color: var(--ink-2); margin-right: auto; }
-  #savePdf, #signOut, .filterBar .btnLink { border: 1px solid var(--field-line); border-radius: 8px; min-height: 32px; background: var(--card);
+  #savePdf, #signOut, .filterBar .btnLink { border: 1px solid var(--field-line); border-radius: 8px; corner-shape: squircle; min-height: 32px; background: var(--card);
              color: var(--ink); font-size: 1rem; font-weight: 600; padding: 8px 12px; cursor: pointer;
              text-decoration: none; display: inline-flex; align-items: center; box-sizing: border-box; }
   #savePdf:hover, #signOut:hover, .filterBar .btnLink:hover { border-color: var(--accent); }
   /* First-visit welcome (app only). */
-  #welcome { border: 0; border-radius: 12px; padding: 0; max-width: 560px; width: calc(100% - 32px);
+  #welcome { border: 0; border-radius: 12px; corner-shape: squircle; padding: 0; max-width: 560px; width: calc(100% - 32px);
              color: var(--ink); box-shadow: 0 8px 32px rgba(16, 24, 40, .24); }
   #welcome::backdrop { background: rgba(16, 24, 40, .5); }
   #welcome .wbody { padding: 24px 28px 8px; }
@@ -113,18 +113,18 @@
   #welcome h2:focus { outline: none; }
   #welcome p { margin: 0 0 12px; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
   #welcome .wactions { display: flex; justify-content: flex-end; padding: 8px 28px 24px; }
-  #welcomeGo { background: var(--accent); color: #fff; border: 0; border-radius: 8px; min-height: 44px;
+  #welcomeGo { background: var(--accent); color: #fff; border: 0; border-radius: 8px; corner-shape: squircle; min-height: 44px;
                padding: 10px 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
   #welcomeGo:hover { background: #1a4fb4; }
   /* "i" buttons open the method notes and sources tagged with the card's topic. */
   .control { position: relative; }
-  .control h2 .info { margin-left: auto; flex: none; width: 32px; height: 32px; border: 1px solid transparent; border-radius: 8px;
+  .control h2 .info { margin-left: auto; flex: none; width: 32px; height: 32px; border: 1px solid transparent; border-radius: 8px; corner-shape: squircle;
                       background: transparent; color: var(--ink-3); display: grid; place-items: center; cursor: pointer; }
   .control h2 .info:hover { background: #e8effc; color: #1a4fb4; border-color: #1a4fb4; }
   .control h2 .info[aria-expanded="true"] { background: #1a4fb4; color: #fff; }
   .control > .infoPop { position: absolute; z-index: 30; top: 54px; left: 8px; right: 8px; margin: 0;
              max-height: 380px; overflow-y: auto; background: var(--card); border:1px solid transparent;
-             border-radius: 10px; padding: 12px 14px; box-shadow:0 0 0 1px var(--edge),0 8px 24px rgba(16,24,40,.18);
+             border-radius: 10px; corner-shape: squircle; padding: 12px 14px; box-shadow:0 0 0 1px var(--edge),0 8px 24px rgba(16,24,40,.18);
              font-size: .75rem; letter-spacing: .027em; color: var(--ink-2); line-height: 1.45; }
   .infoPop > * { margin: 0; }
   .infoPop > * + * { margin-top: 8px; }
@@ -158,7 +158,7 @@
      the corners come from the header cells. Detail tables sit in the #detail
      scroller, where a sticky header works as is. */
   table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card);
-          border: 1px solid var(--line); border-radius: 10px; }
+          border: 1px solid var(--line); border-radius: 10px; corner-shape: squircle; }
   /* top: 6px keeps a sliver of page between the browser chrome and the stuck
      header; the shadow paints that sliver in the page color so rows do not
      show through it. */
@@ -186,8 +186,8 @@
   .tableScroll tbody tr:not(.asideHead):hover td:nth-child(-n+3) { background: #eef3fb; }
   .tableScroll tbody tr:not(.asideHead) td:nth-child(3) { box-shadow: 2px 0 4px rgba(16,24,40,.06); }
   .tableScroll thead th:nth-child(3) { box-shadow: 0 -6px 0 0 var(--surface), 2px 0 4px rgba(16,24,40,.06); }
-  thead th:first-child { border-top-left-radius: 9px; }
-  thead th:last-child { border-top-right-radius: 9px; }
+  thead th:first-child { border-top-left-radius: 9px; corner-shape: squircle; }
+  thead th:last-child { border-top-right-radius: 9px; corner-shape: squircle; }
   /* only sortable headers (data-key) get a hover fill; detail-card headers have grey text */
   thead th[data-key]:hover { background: #1d3f78; }
   thead th .dir { opacity: .9; font-size: .75rem; letter-spacing: .027em; margin-left: 3px; }
@@ -202,7 +202,7 @@
   tbody tr:hover { background: #eef3fb; }
   .school { font-weight: 600; }
   .flags { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
-  .flag { padding: 1px 7px; border-radius: 6px; font-size: .75rem; letter-spacing: .027em; font-weight: 600;
+  .flag { padding: 1px 7px; border-radius: 6px; corner-shape: squircle; font-size: .75rem; letter-spacing: .027em; font-weight: 600;
           white-space: nowrap; border: 1px solid currentColor; }
   .flag.fail { background: #fdecea; color: #8a1c1c; }
   .flag.hcm { background: #fff4e0; color: #6b4200; }
@@ -212,7 +212,7 @@
   .schoolcell { display: flex; align-items: center; gap: 9px; }
   .logo { width: 24px; height: 24px; object-fit: contain; flex: none; }
   .sub { color: var(--ink-3); font-size: .75rem; letter-spacing: .027em; }
-  .chip { display: inline-block; min-width: 30px; padding: 2px 6px; border-radius: 6px;
+  .chip { display: inline-block; min-width: 30px; padding: 2px 6px; border-radius: 6px; corner-shape: squircle;
           font-weight: 600; font-size: .75rem; letter-spacing: .027em; text-align: center; }
   .g-a { background: var(--chip-a-bg); color: var(--chip-a-ink); }
   .g-b { background: var(--chip-b-bg); color: var(--chip-b-ink); }
@@ -220,11 +220,14 @@
   .g-d { background: var(--chip-d-bg); color: var(--chip-d-ink); }
   .g-f { background: var(--chip-f-bg); color: var(--chip-f-ink); }
   .empty { color: var(--ink-3); }
-  .tableScroll { overflow-x: auto; border-radius: 10px; }
+  /* round, not squircle: Chrome stops painting the table background inside a
+     sideways scroller that has corner-shape: squircle. */
+  .tableScroll { overflow-x: auto; border-radius: 10px; corner-shape: round; }
   .tableScroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .methodology { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  .methodology { background: var(--card); border: 1px solid var(--line); border-radius: 10px; corner-shape: squircle;
                  padding: 4px 16px; margin-top: 18px; font-size: 1rem; color: var(--ink-2); }
   .methodology summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--ink); }
+  .methodology p { max-width: 56ch; }
   .methodology table.fixed { table-layout: fixed; }
   .methodology th { white-space: normal; }
   .methodology td { overflow-wrap: break-word; }
@@ -240,9 +243,9 @@
   #detail.open { display: block; }
   body.noscroll { overflow: hidden; }
   .dwrap { max-width: 980px; margin: 0 auto; padding: 16px 18px 48px; }
-  .hback { border: 1px solid var(--field-line); background: var(--card); border-radius: 8px;
+  .hback { border: 1px solid var(--field-line); background: var(--card); border-radius: 8px; corner-shape: squircle;
            padding: 7px 14px; font-size: 1rem; cursor: pointer; margin-bottom: 12px; }
-  .hero { border-radius: 14px; padding: 26px 30px; display: flex; align-items: center;
+  .hero { border-radius: 14px; corner-shape: squircle; padding: 26px 30px; display: flex; align-items: center;
           gap: 28px; filter: drop-shadow(0 3px 10px rgba(16,24,40,.25)); flex-wrap: wrap; }
   .hero img { width: 120px; height: 120px; object-fit: contain; flex: none;
               filter: drop-shadow(0 2px 8px rgba(0,0,0,.2)); }
@@ -250,7 +253,7 @@
   .hero h2 { font-size: 2rem; margin: 0; letter-spacing: -.01em; }
   .hmascot { font-style: italic; font-size: 1rem; margin-top: 2px; }
   .hsub { font-size: .875rem; margin-top: 8px; }
-  .dcard { background: var(--card); border:1px solid transparent; border-radius: 14px; padding: 18px 20px; margin-top: 16px;
+  .dcard { background: var(--card); border:1px solid transparent; border-radius: 14px; corner-shape: squircle; padding: 18px 20px; margin-top: 16px;
            box-shadow:0 0 0 1px var(--edge),0 1px 3px rgba(16,24,40,.06); }
   .dcard h3 { font-size: 1rem; margin: 0 0 12px; }
   .dcard table { width: 100%; border-collapse: collapse; font-size: .75rem; letter-spacing: .027em; }
@@ -273,7 +276,7 @@
   .dtwo .dcard { margin-top: 0; }
   .gradeStrip { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
   .gsItem { text-align: center; }
-  .gsItem .chip { font-size: 1rem; padding: 6px 15px; min-width: 52px; border-radius: 9px; }
+  .gsItem .chip { font-size: 1rem; padding: 6px 15px; min-width: 52px; border-radius: 9px; corner-shape: squircle; }
   .gsItem .lbl { font-size: .75rem; letter-spacing: .027em;
                  color: var(--ink-3); margin-top: 7px; }
   .gsItem .sub2 { font-size: .75rem; letter-spacing: .027em; color: var(--ink-3); margin-top: 2px; }
@@ -298,32 +301,32 @@
 
   td.pinCell { width: 40px; padding-top: 2px; padding-bottom: 2px; }
   button.pin { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0;
-               border-radius: 8px; background: transparent; color: var(--ink-3); cursor: pointer; }
+               border-radius: 8px; corner-shape: squircle; background: transparent; color: var(--ink-3); cursor: pointer; }
   button.pin svg { width: 18px; height: 18px; }
   button.pin:hover { color: var(--ink); }
   button.pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
   button.pin.on { color: #8a5a00; }
   button.pin.on svg { fill: currentColor; }
   #compareBar { display: none; align-items: center; gap: 8px; flex-wrap: wrap;
-                background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+                background: var(--card); border: 1px solid var(--line); border-radius: 10px; corner-shape: squircle;
                 padding: 8px 12px; margin-bottom: 8px; font-size: 1rem; }
   #compareBar.show { display: flex; }
   .cchip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
-           border-radius: 16px; padding: 3px 10px; }
+           border-radius: 16px; corner-shape: squircle; padding: 3px 10px; }
   .cchip img { width: 18px; height: 18px; object-fit: contain; }
   .cchip button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0;
                   border-radius: 50%; background: transparent; color: var(--ink-3); cursor: pointer; }
   .cchip button svg { width: 16px; height: 16px; }
   .cchip button:hover { color: var(--ink); }
-  #compareBtn { border: 0; background: var(--accent); color: #fff; border-radius: 8px;
+  #compareBtn { border: 0; background: var(--accent); color: #fff; border-radius: 8px; corner-shape: squircle;
                 padding: 6px 14px; font-size: 1rem; cursor: pointer; }
   #compareBtn:disabled { background: var(--ink-3); cursor: default; }
   #clearPins { border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
-               border-radius: 8px; padding: 5px 12px; font-size: 1rem; cursor: pointer; }
+               border-radius: 8px; corner-shape: squircle; padding: 5px 12px; font-size: 1rem; cursor: pointer; }
   #clearPins:hover { border-color: var(--accent); color: var(--accent); }
   .cmp th { background: #17325e; }
   .cmp th .cmphead { display: flex; flex-direction: column; align-items: center; gap: 6px;
-                     padding: 10px 6px; border-radius: 10px; min-width: 130px; text-decoration: none; }
+                     padding: 10px 6px; border-radius: 10px; corner-shape: squircle; min-width: 130px; text-decoration: none; }
   .cmp th a.cmphead:hover span { text-decoration: underline; }
   .cmp th a.cmphead:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   .cmp th .cmphead img { width: 44px; height: 44px; object-fit: contain; }
@@ -338,7 +341,7 @@
   #tip { position: fixed; z-index: 50; max-width: 320px; background: #1a2230; color: #f2f5f9;
          font-size: .75rem; line-height: 1.45; text-transform: none; letter-spacing: .027em;
          white-space: pre-line;
-         padding: 9px 11px; border-radius: 8px; box-shadow: 0 4px 14px rgba(16,24,40,.35);
+         padding: 9px 11px; border-radius: 8px; corner-shape: squircle; box-shadow: 0 4px 14px rgba(16,24,40,.35);
          pointer-events: none; display: none; }
 
   @media (max-width: 900px) { .controlsWrap { grid-template-columns: 1fr; } .control.priorities { position: relative; top: 0; } }

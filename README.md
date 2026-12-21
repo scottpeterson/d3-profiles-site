@@ -39,3 +39,5 @@ Update the program count on the landing page (411 for 2026-27) when it changes.
 ## Design and writing checks
 
 `app.html` opens the sign-in page for a visitor who is not signed in, so the rendered checks cannot measure it. Run them on `~/projects/d3-bball-npi/reports/school_profiles.html`, which `generate_school_profiles.py` builds from the same code with the school data in the page.
+
+The ranking table's sideways scroller (`.tableScroll`) uses `corner-shape: round`. Chrome stops painting the table background inside that scroller when it has `corner-shape: squircle`.
